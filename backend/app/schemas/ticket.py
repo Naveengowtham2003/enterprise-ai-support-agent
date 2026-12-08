@@ -1,8 +1,8 @@
 
 from enum import Enum
-
 from pydantic import BaseModel, EmailStr, Field
-
+from datetime import datetime
+from pydantic import ConfigDict
 
 class TicketPriority(str, Enum):
     LOW = "low"
@@ -26,3 +26,16 @@ class TicketCreate(BaseModel):
     priority: TicketPriority = TicketPriority.MEDIUM
 
     email: EmailStr
+
+
+
+
+class TicketResponse(BaseModel):
+    id: int
+    title: str
+    description: str
+    priority: TicketPriority
+    email: EmailStr
+    created_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)

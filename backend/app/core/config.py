@@ -14,6 +14,11 @@ class Settings(BaseSettings):
         case_sensitive=False,
         extra="ignore",
     )
+    DATABASE_HOST: str = "localhost"
+    DATABASE_PORT: int = 5432
+    DATABASE_NAME: str = "enterprise_ai_support"
+    DATABASE_USER: str = "app_user"
+    DATABASE_PASSWORD: str
 
 
 settings = Settings()
