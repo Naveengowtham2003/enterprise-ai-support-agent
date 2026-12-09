@@ -1,8 +1,10 @@
+
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from backend.app.db.dependencies import get_db
+from backend.app.db.transactions import commit_or_rollback
 from backend.app.models.ticket import Ticket
 from backend.app.schemas.ticket import (
     TicketCreate,
@@ -25,7 +27,7 @@ def create_ticket(
     new_ticket = Ticket(**ticket.model_dump())
 
     db.add(new_ticket)
-    db.commit()
+    commit_or_rollback(db)
     db.refresh(new_ticket)
 
     return new_ticket
@@ -82,7 +84,7 @@ def update_ticket(
     for field, value in update_data.items():
         setattr(ticket, field, value)
 
-    db.commit()
+    commit_or_rollback(db)
     db.refresh(ticket)
 
     return ticket
@@ -105,6 +107,6 @@ def delete_ticket(
         )
 
     db.delete(ticket)
-    db.commit()
-
+    commit_or_rollback(db)
     return None
+
