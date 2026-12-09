@@ -1,5 +1,5 @@
-
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, Query, status
+from backend.app.core.exceptions import TicketNotFoundError
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -57,10 +57,7 @@ def get_ticket(
     ticket = db.scalar(statement)
 
     if ticket is None:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Ticket not found",
-        )
+        raise TicketNotFoundError(ticket_id)
 
     return ticket
 
@@ -74,11 +71,7 @@ def update_ticket(
     ticket = db.scalar(statement)
 
     if ticket is None:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Ticket not found",
-        )
-
+        raise TicketNotFoundError(ticket_id)
     update_data = ticket_data.model_dump(exclude_unset=True)
 
     for field, value in update_data.items():
@@ -101,10 +94,7 @@ def delete_ticket(
     ticket = db.scalar(statement)
 
     if ticket is None:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Ticket not found",
-        )
+        raise TicketNotFoundError(ticket_id)
 
     db.delete(ticket)
     commit_or_rollback(db)

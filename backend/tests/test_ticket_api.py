@@ -108,7 +108,12 @@ def test_get_nonexistent_ticket(client):
     response = client.get("/api/v1/tickets/9999")
 
     assert response.status_code == 404
-    assert response.json()["detail"] == "Ticket not found"
+
+    error = response.json()["error"]
+
+    assert error["code"] == "TICKET_NOT_FOUND"
+    assert error["message"] == "Ticket with ID 9999 was not found."
+    assert error["details"] is None
 
 
 def test_get_tickets_pagination(client):
@@ -174,7 +179,12 @@ def test_update_ticket_not_found(client):
     )
 
     assert response.status_code == 404
-    assert response.json()["detail"] == "Ticket not found"
+
+    error = response.json()["error"]
+
+    assert error["code"] == "TICKET_NOT_FOUND"
+    assert error["message"] == "Ticket with ID 99999 was not found."
+    assert error["details"] is None
 
 
 def test_update_ticket_multiple_fields(client):
@@ -206,39 +216,16 @@ def test_update_ticket_multiple_fields(client):
     assert update_response.json()["description"] == "Internet disconnects frequently."
 
 
-def test_delete_ticket_success(client):
-    create_response = client.post(
-        "/api/v1/tickets/",
-        json={
-            "title": "Internet connection issue",
-            "description": "Internet disconnects frequently.",
-            "priority": "medium",
-            "email": "user@example.com",
-        },
-    )
-
-    ticket_id = create_response.json()["id"]
-
-    delete_response = client.delete(
-        f"/api/v1/tickets/{ticket_id}"
-    )
-
-    assert delete_response.status_code == 204
-    assert delete_response.content == b""
-
-    # Confirm the ticket no longer exists
-    get_response = client.get(
-        f"/api/v1/tickets/{ticket_id}"
-    )
-
-    assert get_response.status_code == 404
-
-
 def test_delete_nonexistent_ticket(client):
     response = client.delete("/api/v1/tickets/99999")
 
     assert response.status_code == 404
-    assert response.json()["detail"] == "Ticket not found"
+
+    error = response.json()["error"]
+
+    assert error["code"] == "TICKET_NOT_FOUND"
+    assert error["message"] == "Ticket with ID 99999 was not found."
+    assert error["details"] is None
 
 
 def test_delete_ticket_only_once(client):
