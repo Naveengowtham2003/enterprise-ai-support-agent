@@ -251,3 +251,7 @@ def test_delete_ticket_only_once(client):
 
     assert first_delete.status_code == 204
     assert second_delete.status_code == 404
+    error = second_delete.json()["error"]
+    assert error["code"] == "TICKET_NOT_FOUND"
+    assert error["message"] == f"Ticket with ID {ticket_id} was not found."
+    assert error["details"] is None
