@@ -1,12 +1,14 @@
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from backend.app.db.dependencies import get_db
 from backend.app.models.ticket import Ticket
-from backend.app.schemas.ticket import TicketCreate, TicketResponse
-from fastapi import APIRouter, Depends, HTTPException, Query, status
-from sqlalchemy import select
-
+from backend.app.schemas.ticket import (
+    TicketCreate,
+    TicketResponse,
+    TicketUpdate,
+)
 
 router = APIRouter(prefix="/tickets", tags=["Tickets"])
 
@@ -59,3 +61,50 @@ def get_ticket(
         )
 
     return ticket
+
+@router.patch("/{ticket_id}", response_model=TicketResponse)
+def update_ticket(
+    ticket_id: int,
+    ticket_data: TicketUpdate,
+    db: Session = Depends(get_db),
+):
+    statement = select(Ticket).where(Ticket.id == ticket_id)
+    ticket = db.scalar(statement)
+
+    if ticket is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Ticket not found",
+        )
+
+    update_data = ticket_data.model_dump(exclude_unset=True)
+
+    for field, value in update_data.items():
+        setattr(ticket, field, value)
+
+    db.commit()
+    db.refresh(ticket)
+
+    return ticket
+
+@router.delete(
+    "/{ticket_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+)
+def delete_ticket(
+    ticket_id: int,
+    db: Session = Depends(get_db),
+):
+    statement = select(Ticket).where(Ticket.id == ticket_id)
+    ticket = db.scalar(statement)
+
+    if ticket is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Ticket not found",
+        )
+
+    db.delete(ticket)
+    db.commit()
+
+    return None

@@ -6,3 +6,4 @@ httpx
 email-validator
 sqlalchemy
 psycopg[binary]
+alembic

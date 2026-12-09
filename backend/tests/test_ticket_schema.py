@@ -44,3 +44,33 @@ def test_invalid_email():
             description="Unable to connect to the company VPN.",
             email="invalid-email",
         )
+
+from backend.app.schemas.ticket import TicketUpdate
+
+
+def test_ticket_update_partial_data():
+    ticket = TicketUpdate(priority="low")
+
+    assert ticket.priority == TicketPriority.LOW
+    assert ticket.model_dump(exclude_unset=True) == {
+        "priority": TicketPriority.LOW
+    }
+
+
+def test_ticket_update_empty_data():
+    ticket = TicketUpdate()
+
+    assert ticket.model_dump(exclude_unset=True) == {}
+
+
+def test_ticket_update_invalid_priority():
+    with pytest.raises(ValidationError):
+        TicketUpdate(priority="urgent")
+
+
+def test_ticket_update_rejects_explicit_null():
+    import pytest
+    from pydantic import ValidationError
+
+    with pytest.raises(ValidationError):
+        TicketUpdate(priority=None)
