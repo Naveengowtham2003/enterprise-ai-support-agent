@@ -1,7 +1,6 @@
 
 import logging
 import time
-
 from fastapi import FastAPI, Request
 
 from backend.app.core.config import settings
@@ -9,6 +8,8 @@ from backend.app.core.logging import setup_logging
 from backend.app.core.exceptions import ApplicationError
 from backend.app.api.exception_handlers import application_exception_handler
 from backend.app.api.v1.tickets import router as tickets_router
+import uuid
+from backend.app.core.request_context import request_id_var
 
 
 # Initialize application logging
@@ -23,14 +24,47 @@ app = FastAPI(
     debug=settings.DEBUG,
 )
 
+app.add_exception_handler(
+    ApplicationError,
+    application_exception_handler,
+)
+
+app.include_router(
+    tickets_router,
+    prefix="/api/v1",
+)
+
 
 # Log every incoming HTTP request
+
 @app.middleware("http")
 async def log_requests(request: Request, call_next):
+    # Generate a unique ID for this HTTP request.
+    request_id = str(uuid.uuid4())
+
+    # Store it in the current execution context.
+    token = request_id_var.set(request_id)
+
     start_time = time.perf_counter()
 
     try:
         response = await call_next(request)
+
+        duration = (time.perf_counter() - start_time) * 1000
+
+        # Return the request ID to the API consumer.
+        response.headers["X-Request-ID"] = request_id
+
+        logger.info(
+            "HTTP request completed | method=%s | path=%s | "
+            "status_code=%s | duration_ms=%.2f",
+            request.method,
+            request.url.path,
+            response.status_code,
+            duration,
+        )
+
+        return response
 
     except Exception:
         logger.exception(
@@ -40,31 +74,9 @@ async def log_requests(request: Request, call_next):
         )
         raise
 
-    duration = (time.perf_counter() - start_time) * 1000
-
-    logger.info(
-        "HTTP request completed | method=%s | path=%s | "
-        "status_code=%s | duration_ms=%.2f",
-        request.method,
-        request.url.path,
-        response.status_code,
-        duration,
-    )
-
-    return response
-
-
-# Register application exception handler
-app.add_exception_handler(
-    ApplicationError,
-    application_exception_handler,
-)
-
-# Register API routes
-app.include_router(
-    tickets_router,
-    prefix="/api/v1",
-)
+    finally:
+        # Restore the previous execution context.
+        request_id_var.reset(token)
 
 
 @app.get("/")
