@@ -1,14 +1,15 @@
-
 import logging
 import time
+import uuid
+
 from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
 
 from backend.app.core.config import settings
 from backend.app.core.logging import setup_logging
 from backend.app.core.exceptions import ApplicationError
 from backend.app.api.exception_handlers import application_exception_handler
 from backend.app.api.v1.tickets import router as tickets_router
-import uuid
 from backend.app.core.request_context import request_id_var
 
 
@@ -72,8 +73,22 @@ async def log_requests(request: Request, call_next):
             request.method,
             request.url.path,
         )
-        raise
 
+        response = JSONResponse(
+            status_code=500,
+            content={
+                "error": {
+                    "code": "INTERNAL_SERVER_ERROR",
+                    "message": "An unexpected error occurred.",
+                    "details": None,
+                }
+            },
+            headers={
+                "X-Request-ID": request_id,
+            },
+        )
+
+        return response
     finally:
         # Restore the previous execution context.
         request_id_var.reset(token)
