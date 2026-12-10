@@ -8,7 +8,12 @@ from fastapi.responses import JSONResponse
 from backend.app.core.config import settings
 from backend.app.core.logging import setup_logging
 from backend.app.core.exceptions import ApplicationError
-from backend.app.api.exception_handlers import application_exception_handler
+#from backend.app.api.exception_handlers import application_exception_handler
+from backend.app.api.exception_handlers import (
+    application_exception_handler,
+    validation_exception_handler,
+)
+from fastapi.exceptions import RequestValidationError
 from backend.app.api.v1.tickets import router as tickets_router
 from backend.app.core.request_context import request_id_var
 
@@ -28,6 +33,11 @@ app = FastAPI(
 app.add_exception_handler(
     ApplicationError,
     application_exception_handler,
+)
+
+app.add_exception_handler(
+    RequestValidationError,
+    validation_exception_handler,
 )
 
 app.include_router(
