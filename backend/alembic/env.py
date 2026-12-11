@@ -5,6 +5,7 @@ from alembic import context
 
 from backend.app.db.database import Base, engine, database_url
 from backend.app.models.ticket import Ticket  # noqa: F401
+from backend.app.models.user import User  # noqa: F401
 
 
 # Alembic configuration
