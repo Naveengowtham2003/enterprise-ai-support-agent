@@ -8,7 +8,7 @@ from backend.app.core.config import settings
 database_url = URL.create(
     drivername="postgresql+psycopg",
     username=settings.DATABASE_USER,
-    password=settings.DATABASE_PASSWORD,
+    password=settings.DATABASE_PASSWORD.get_secret_value(),
     host=settings.DATABASE_HOST,
     port=settings.DATABASE_PORT,
     database=settings.DATABASE_NAME,

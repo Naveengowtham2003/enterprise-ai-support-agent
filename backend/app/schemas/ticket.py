@@ -1,8 +1,14 @@
 
-from enum import Enum
-from pydantic import BaseModel, EmailStr, Field, ConfigDict, model_validator
 from datetime import datetime
-from pydantic import ConfigDict
+from enum import Enum
+
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    EmailStr,
+    Field,
+    model_validator,
+)
 
 
 class TicketPriority(str, Enum):
@@ -12,21 +18,13 @@ class TicketPriority(str, Enum):
 
 
 class TicketCreate(BaseModel):
-    title: str = Field(
-        min_length=5,
-        max_length=120,
-        description="Short title describing the support issue",
-    )
-
-    description: str = Field(
-        min_length=10,
-        max_length=2000,
-        description="Detailed description of the issue",
-    )
-
+    title: str = Field(min_length=5, max_length=120)
+    description: str = Field(min_length=10, max_length=2000)
     priority: TicketPriority = TicketPriority.MEDIUM
-
     email: EmailStr
+
+    model_config = ConfigDict(extra="forbid")
+
 
 class TicketUpdate(BaseModel):
     title: str | None = Field(
@@ -34,25 +32,22 @@ class TicketUpdate(BaseModel):
         min_length=5,
         max_length=120,
     )
-
     description: str | None = Field(
         default=None,
         min_length=10,
         max_length=2000,
     )
-
     priority: TicketPriority | None = None
-
     email: EmailStr | None = None
-    
+
+    model_config = ConfigDict(extra="forbid")
+
     @model_validator(mode="after")
     def reject_explicit_nulls(self):
         for field_name in self.model_fields_set:
             if getattr(self, field_name) is None:
                 raise ValueError(f"{field_name} cannot be null")
         return self
-
-
 
 
 class TicketResponse(BaseModel):

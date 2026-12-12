@@ -15,7 +15,7 @@ from backend.app.core.config import settings
 from backend.app.core.exceptions import ApplicationError
 from backend.app.core.logging import setup_logging
 from backend.app.core.request_context import request_id_var
-
+from backend.app.api.v1.auth import router as auth_router
 
 # Initialize application logging
 setup_logging()
@@ -51,6 +51,10 @@ app.include_router(
     prefix="/api/v1",
 )
 
+app.include_router(
+    auth_router,
+    prefix="/api/v1",
+)
 
 # Log every incoming HTTP request
 

@@ -24,3 +24,13 @@ class TicketNotFoundError(ApplicationError):
             code="TICKET_NOT_FOUND",
             status_code=404,
         )
+
+class UserAlreadyExistsError(ApplicationError):
+    """Raised when a user attempts to register with an existing email."""
+
+    def __init__(self) -> None:
+        super().__init__(
+            message="An account with this email already exists.",
+            code="USER_ALREADY_EXISTS",
+            status_code=409,
+        )

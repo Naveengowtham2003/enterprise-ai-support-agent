@@ -1,10 +1,10 @@
 
 import uuid
 
-from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from backend.app.main import app
+
 
 def test_response_contains_valid_request_id(client):
     response = client.get("/health")
@@ -26,12 +26,16 @@ def test_each_request_gets_unique_request_id(client):
     assert first_id != second_id
 
 
-def test_error_response_contains_request_id(client):
-    response = client.get("/api/v1/tickets/99999")
+def test_error_response_contains_request_id(client, auth_headers):
+    response = client.get(
+        "/api/v1/tickets/99999",
+        headers=auth_headers,
+    )
 
     assert response.status_code == 404
     assert "X-Request-ID" in response.headers
     assert response.json()["error"]["code"] == "TICKET_NOT_FOUND"
+
 
 def test_unhandled_exception_response_contains_request_id():
     test_path = "/__test/unhandled-error"
