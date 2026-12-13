@@ -6,7 +6,10 @@ import hashlib
 import json
 from datetime import datetime, timezone
 from pathlib import Path
-
+from ml.src.model_manifest import (
+    load_manifest,
+    verify_manifest,
+)
 import joblib
 import pandas as pd
 
@@ -284,8 +287,9 @@ def evaluate_target(
     return metrics, predictions_df, confusion_df
 
 
+
 def run_evaluation(data_path: Path = DATA_PATH) -> dict:
-    """Evaluate both saved baseline models."""
+    """Evaluate models only after verifying their provenance."""
 
     print("Loading evaluation dataset...")
 
@@ -311,7 +315,37 @@ def run_evaluation(data_path: Path = DATA_PATH) -> dict:
     for target_name in TARGETS:
         print(f"\nEvaluating {target_name} classifier...")
 
+        train_df, test_df = recreate_test_split(
+            df,
+            target_name,
+        )
+
         model = load_trained_model(target_name)
+
+        manifest_path = (
+            MODEL_DIR
+            / "metadata"
+            / f"{target_name}_manifest.json"
+        )
+
+        print("Verifying model manifest...")
+
+        manifest = load_manifest(manifest_path)
+
+        verify_manifest(
+            manifest,
+            dataset=df,
+            model_path=MODEL_DIR / TARGETS[target_name],
+            train_df=train_df,
+            test_df=test_df,
+        )
+
+        if manifest["target"] != target_name:
+            raise ValueError(
+                f"Manifest target mismatch for {target_name}."
+            )
+
+        print("Manifest verification successful.")
 
         metrics, predictions, confusion = evaluate_target(
             df,
@@ -327,7 +361,8 @@ def run_evaluation(data_path: Path = DATA_PATH) -> dict:
         )
 
         confusion.to_csv(
-            CONFUSION_DIR / f"{target_name}_confusion_matrix.csv"
+            CONFUSION_DIR
+            / f"{target_name}_confusion_matrix.csv"
         )
 
         print(f"Accuracy: {metrics['accuracy']:.4f}")
@@ -344,16 +379,15 @@ def run_evaluation(data_path: Path = DATA_PATH) -> dict:
         "dataset_path": str(data_path),
         "dataset_records": len(df),
         "dataset_fingerprint_sha256": fingerprint,
+        "manifest_verification": "passed",
         "split_configuration": {
             "test_size": TEST_SIZE,
             "random_state": RANDOM_STATE,
             "stratified": True,
         },
         "provenance_warning": (
-            "The test split was reconstructed using the original "
-            "split configuration. The saved model artifacts do not "
-            "contain training-data manifests, so exact training "
-            "provenance cannot be independently verified."
+            "Manifests were generated during the current training run. "
+            "They establish provenance for these newly trained artifacts."
         ),
         "label_warning": (
             "Metrics measure agreement with existing dataset labels, "
@@ -375,9 +409,11 @@ def run_evaluation(data_path: Path = DATA_PATH) -> dict:
         )
 
     print("\nEvaluation complete.")
+    print("Manifest verification: PASSED")
     print(f"Metrics report: {report_path}")
 
     return report
+
 
 
 def main():

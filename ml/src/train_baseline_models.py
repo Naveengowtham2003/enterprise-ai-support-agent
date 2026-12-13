@@ -15,10 +15,17 @@ from sklearn.metrics import (
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 
+from ml.src.model_manifest import (
+    create_model_manifest,
+    save_manifest,
+)
+
 
 ML_ROOT = Path(__file__).resolve().parents[1]
+
 DATA_PATH = ML_ROOT / "data" / "processed" / "english_it_tickets.csv"
 MODEL_DIR = ML_ROOT / "models"
+MANIFEST_DIR = MODEL_DIR / "metadata"
 
 RANDOM_STATE = 42
 TEST_SIZE = 0.20
@@ -26,6 +33,24 @@ TEST_SIZE = 0.20
 TARGETS = {
     "queue": "queue_classifier.joblib",
     "priority": "priority_classifier.joblib",
+}
+
+MODEL_CONFIG = {
+    "algorithm": "LogisticRegression",
+    "vectorizer": {
+        "algorithm": "TfidfVectorizer",
+        "lowercase": True,
+        "strip_accents": "unicode",
+        "ngram_range": [1, 2],
+        "max_features": 30000,
+        "min_df": 2,
+        "sublinear_tf": True,
+    },
+    "classifier": {
+        "max_iter": 1000,
+        "class_weight": "balanced",
+        "random_state": RANDOM_STATE,
+    },
 }
 
 
@@ -90,7 +115,10 @@ def evaluate_model(
     )
 
 
-def train_model(df: pd.DataFrame, target_name: str) -> None:
+def train_model(
+    df: pd.DataFrame,
+    target_name: str,
+) -> None:
     print(f"\nTraining {target_name} classifier...")
 
     x = df["text"]
@@ -104,6 +132,9 @@ def train_model(df: pd.DataFrame, target_name: str) -> None:
         stratify=y,
     )
 
+    train_df = df.loc[x_train.index].copy()
+    test_df = df.loc[x_test.index].copy()
+
     print(f"Training records: {len(x_train):,}")
     print(f"Testing records: {len(x_test):,}")
 
@@ -113,11 +144,32 @@ def train_model(df: pd.DataFrame, target_name: str) -> None:
     evaluate_model(model, x_test, y_test, target_name)
 
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
+    MANIFEST_DIR.mkdir(parents=True, exist_ok=True)
 
     model_path = MODEL_DIR / TARGETS[target_name]
+
+    # Save the trained artifact first so its hash can be recorded.
     joblib.dump(model, model_path)
 
+    manifest = create_model_manifest(
+        dataset=df,
+        train_df=train_df,
+        test_df=test_df,
+        target=target_name,
+        model_path=model_path,
+        model_config=MODEL_CONFIG,
+        test_size=TEST_SIZE,
+        random_state=RANDOM_STATE,
+    )
+
+    manifest_path = (
+        MANIFEST_DIR / f"{target_name}_manifest.json"
+    )
+
+    save_manifest(manifest, manifest_path)
+
     print(f"\nSaved model: {model_path}")
+    print(f"Saved manifest: {manifest_path}")
 
 
 def main() -> None:
@@ -128,14 +180,29 @@ def main() -> None:
 
     df = pd.read_csv(DATA_PATH)
 
-    required_columns = {"text", "queue", "priority"}
+    required_columns = {
+        "source_row_id",
+        "text",
+        "queue",
+        "priority",
+    }
+
     missing = required_columns - set(df.columns)
 
     if missing:
-        raise ValueError(f"Missing columns: {sorted(missing)}")
+        raise ValueError(
+            f"Missing columns: {sorted(missing)}"
+        )
 
     if df[list(required_columns)].isna().any().any():
-        raise ValueError("Missing values found in training data.")
+        raise ValueError(
+            "Missing values found in training data."
+        )
+
+    if df["source_row_id"].duplicated().any():
+        raise ValueError(
+            "Duplicate source row IDs detected."
+        )
 
     for target_name in TARGETS:
         train_model(df, target_name)
