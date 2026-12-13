@@ -29,3 +29,7 @@ dist/
 # Operating system
 .DS_Store
 Thumbs.db
+
+# Machine Learning datasets and generated artifacts
+/ml/data/
+/ml/models/
