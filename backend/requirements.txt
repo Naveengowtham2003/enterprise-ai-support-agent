@@ -1,3 +1,4 @@
+
 fastapi[standard]
 pydantic-settings
 python-dotenv
@@ -7,3 +8,9 @@ email-validator
 sqlalchemy
 psycopg[binary]
 alembic
+PyJWT[crypto]
+pwdlib[argon2]
+numpy
+pandas
+scikit-learn
+joblib
