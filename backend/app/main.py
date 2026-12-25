@@ -2,6 +2,8 @@ import logging
 import time
 import uuid
 
+from backend.app.api.v1.agent import router as agent_router
+
 from contextlib import asynccontextmanager
 from backend.app.api.v1.answers import router as answers_router
 
@@ -89,6 +91,12 @@ app.include_router(
     llm_router,
     prefix="/api/v1",
 )
+
+app.include_router(
+    agent_router,
+    prefix="/api/v1",
+)
+
 # Log every incoming HTTP request
 
 @app.middleware("http")
