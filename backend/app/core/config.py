@@ -9,12 +9,34 @@ class Settings(BaseSettings):
     APP_ENV: str = "development"
     DEBUG: bool = True
 
+    # LLM Configuration
+    LLM_PROVIDER: str = "gemini"
+    LLM_MODEL: str = "gemini-3.5-flash"
+
+    LLM_TIMEOUT_SECONDS: int = Field(
+        default=60,
+        gt=0,
+        le=300,
+    )
+
+    # Gemini
+    GEMINI_API_KEY: SecretStr | None = None
+    GEMINI_MODEL: str = "gemini-3.5-flash"
+
+    # Ollama
+    OLLAMA_HOST: str = "http://localhost:11434"
+    OLLAMA_MODEL: str = "llama3.2:latest"
+
+    # Hybrid fallback
+    LLM_FALLBACK_ENABLED: bool = True
+
+        # Database
     DATABASE_HOST: str = "localhost"
     DATABASE_PORT: int = 5432
     DATABASE_NAME: str = "enterprise_ai_support"
     DATABASE_USER: str = "app_user"
     DATABASE_PASSWORD: SecretStr
-
+    # JWT Authentication
     JWT_SECRET_KEY: SecretStr
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = Field(
@@ -37,5 +59,16 @@ class Settings(BaseSettings):
             raise ValueError("Only HS256 is supported by this application.")
         return value
 
+    @field_validator("LLM_PROVIDER")
+    @classmethod
+    def validate_llm_provider(cls, value: str) -> str:
+        value = value.strip().lower()
+
+        if value not in {"gemini", "ollama", "hybrid"}:
+            raise ValueError(
+                "LLM_PROVIDER must be 'gemini', 'ollama', or 'hybrid'."
+            )
+
+        return value
 
 settings = Settings()

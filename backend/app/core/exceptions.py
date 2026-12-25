@@ -34,3 +34,30 @@ class UserAlreadyExistsError(ApplicationError):
             code="USER_ALREADY_EXISTS",
             status_code=409,
         )
+
+class LLMProviderUnavailableError(ApplicationError):
+    """Raised when an external LLM provider is temporarily unavailable."""
+
+    def __init__(self) -> None:
+        super().__init__(
+            message=(
+                "The AI service is temporarily unavailable. "
+                "Please try again later."
+            ),
+            code="LLM_PROVIDER_UNAVAILABLE",
+            status_code=503,
+        )
+
+
+class LLMProviderRateLimitError(ApplicationError):
+    """Raised when an external LLM provider applies rate limiting."""
+
+    def __init__(self) -> None:
+        super().__init__(
+            message=(
+                "The AI service is receiving too many requests. "
+                "Please try again later."
+            ),
+            code="LLM_PROVIDER_RATE_LIMITED",
+            status_code=429,
+        )

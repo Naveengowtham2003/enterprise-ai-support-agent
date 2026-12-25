@@ -1,6 +1,6 @@
 
 from logging.config import fileConfig
-
+from backend.app.models.document import Document, DocumentChunk  # noqa: F401
 from alembic import context
 
 from backend.app.db.database import Base, engine, database_url

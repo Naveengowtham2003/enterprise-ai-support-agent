@@ -1,0 +1,1582 @@
+{
+  "database": "enterprise_ai_support",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "retrieval_depths": {
+    "3": {
+      "metrics": {
+        "document_hit_rate": 1.0,
+        "evidence_completeness_rate": 0.9688,
+        "mean_evidence_coverage": 0.9688,
+        "average_context_characters": 2704.38
+      },
+      "queries": [
+        {
+          "id": "PWD-001",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "company identity portal",
+            "Forgot Password"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 2443
+        },
+        {
+          "id": "PWD-002",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "company identity portal",
+            "identity verification"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 2443
+        },
+        {
+          "id": "PWD-003",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "reset email does not arrive within 10 minutes",
+            "contact the IT Service Desk"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 2441
+        },
+        {
+          "id": "PWD-004",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "company identity portal",
+            "Create a new password"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 2450
+        },
+        {
+          "id": "VPN-001",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "internet connection is working",
+            "latest approved VPN client"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 2483
+        },
+        {
+          "id": "VPN-002",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "Restart the VPN client",
+            "Restart your computer"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 2483
+        },
+        {
+          "id": "VPN-003",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "Verify your company login credentials",
+            "error message"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 2484
+        },
+        {
+          "id": "VPN-004",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "latest approved VPN client",
+            "Restart the VPN client"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 2483
+        },
+        {
+          "id": "PAY-001",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "official payroll portal",
+            "Salary Statements"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 2454
+        },
+        {
+          "id": "PAY-002",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "company account",
+            "multi-factor authentication"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 2454
+        },
+        {
+          "id": "PAY-003",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "Salary Statements",
+            "required payroll month"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 2454
+        },
+        {
+          "id": "PAY-004",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "official payroll portal",
+            "contact the HR or Payroll Support Team"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 2464
+        },
+        {
+          "id": "EMAIL-001",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "official webmail portal",
+            "company-issued email address"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 2591
+        },
+        {
+          "id": "EMAIL-002",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "internet connection is working",
+            "refresh or synchronization option"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 2597
+        },
+        {
+          "id": "EMAIL-003",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "recipient email address is correct",
+            "Retry sending the message"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 2989
+        },
+        {
+          "id": "EMAIL-004",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [],
+          "missing_evidence": [
+            "approved security reporting process",
+            "Never share company email passwords"
+          ],
+          "evidence_coverage": 0.0,
+          "context_characters": 2986
+        },
+        {
+          "id": "LAPTOP-001",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "Close applications that are not currently required",
+            "restart the laptop"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 2921
+        },
+        {
+          "id": "LAPTOP-002",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "power adapter is securely connected",
+            "power outlet is working"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 2921
+        },
+        {
+          "id": "LAPTOP-003",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "permission to access the device",
+            "correct camera or microphone is selected"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 2921
+        },
+        {
+          "id": "LAPTOP-004",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "approved update mechanism",
+            "displayed error message"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 2921
+        },
+        {
+          "id": "PRINTER-001",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "printer is powered on",
+            "correct printer is selected"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 2850
+        },
+        {
+          "id": "PRINTER-002",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "Open the printer queue",
+            "Cancel duplicate or failed jobs if permitted"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 2850
+        },
+        {
+          "id": "PRINTER-003",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "Remove visible jammed paper carefully",
+            "incorrectly loaded or damaged paper"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 2850
+        },
+        {
+          "id": "PRINTER-004",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "low toner or ink",
+            "Print a test page"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 2850
+        },
+        {
+          "id": "SOFTWARE-001",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "approved IT service request process",
+            "Business purpose and intended use"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 2985
+        },
+        {
+          "id": "SOFTWARE-002",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "employee's manager, software owner, or IT department",
+            "approval process"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 2985
+        },
+        {
+          "id": "SOFTWARE-003",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "approved software distribution method",
+            "installation error message"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 2320
+        },
+        {
+          "id": "SOFTWARE-004",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "license is unavailable or expired",
+            "license verification"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 2985
+        },
+        {
+          "id": "SECURITY-001",
+          "document_hit": true,
+          "document_hit_rank": 2,
+          "matched_evidence": [
+            "Do not click unexpected links",
+            "Do not open suspicious attachments"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 2593
+        },
+        {
+          "id": "SECURITY-002",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "Report the incident immediately",
+            "device asset identifier"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 2922
+        },
+        {
+          "id": "SECURITY-003",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "Record the alert message",
+            "disabling the security control"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 2988
+        },
+        {
+          "id": "SECURITY-004",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "brief description of what happened",
+            "approximate time the incident was noticed"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 2979
+        }
+      ]
+    },
+    "5": {
+      "metrics": {
+        "document_hit_rate": 1.0,
+        "evidence_completeness_rate": 1.0,
+        "mean_evidence_coverage": 1.0,
+        "average_context_characters": 4388.12
+      },
+      "queries": [
+        {
+          "id": "PWD-001",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "company identity portal",
+            "Forgot Password"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 3909
+        },
+        {
+          "id": "PWD-002",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "company identity portal",
+            "identity verification"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 4438
+        },
+        {
+          "id": "PWD-003",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "reset email does not arrive within 10 minutes",
+            "contact the IT Service Desk"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 4042
+        },
+        {
+          "id": "PWD-004",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "company identity portal",
+            "Create a new password"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 3909
+        },
+        {
+          "id": "VPN-001",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "internet connection is working",
+            "latest approved VPN client"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 4479
+        },
+        {
+          "id": "VPN-002",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "Restart the VPN client",
+            "Restart your computer"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 4477
+        },
+        {
+          "id": "VPN-003",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "Verify your company login credentials",
+            "error message"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 4478
+        },
+        {
+          "id": "VPN-004",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "latest approved VPN client",
+            "Restart the VPN client"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 4475
+        },
+        {
+          "id": "PAY-001",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "official payroll portal",
+            "Salary Statements"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 3942
+        },
+        {
+          "id": "PAY-002",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "company account",
+            "multi-factor authentication"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 3899
+        },
+        {
+          "id": "PAY-003",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "Salary Statements",
+            "required payroll month"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 3932
+        },
+        {
+          "id": "PAY-004",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "official payroll portal",
+            "contact the HR or Payroll Support Team"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 3406
+        },
+        {
+          "id": "EMAIL-001",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "official webmail portal",
+            "company-issued email address"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 4042
+        },
+        {
+          "id": "EMAIL-002",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "internet connection is working",
+            "refresh or synchronization option"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 4593
+        },
+        {
+          "id": "EMAIL-003",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "recipient email address is correct",
+            "Retry sending the message"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 4081
+        },
+        {
+          "id": "EMAIL-004",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "approved security reporting process",
+            "Never share company email passwords"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 4587
+        },
+        {
+          "id": "LAPTOP-001",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "Close applications that are not currently required",
+            "restart the laptop"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 4916
+        },
+        {
+          "id": "LAPTOP-002",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "power adapter is securely connected",
+            "power outlet is working"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 4914
+        },
+        {
+          "id": "LAPTOP-003",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "permission to access the device",
+            "correct camera or microphone is selected"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 4773
+        },
+        {
+          "id": "LAPTOP-004",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "approved update mechanism",
+            "displayed error message"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 4917
+        },
+        {
+          "id": "PRINTER-001",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "printer is powered on",
+            "correct printer is selected"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 4843
+        },
+        {
+          "id": "PRINTER-002",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "Open the printer queue",
+            "Cancel duplicate or failed jobs if permitted"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 4843
+        },
+        {
+          "id": "PRINTER-003",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "Remove visible jammed paper carefully",
+            "incorrectly loaded or damaged paper"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 4836
+        },
+        {
+          "id": "PRINTER-004",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "low toner or ink",
+            "Print a test page"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 4783
+        },
+        {
+          "id": "SOFTWARE-001",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "approved IT service request process",
+            "Business purpose and intended use"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 3776
+        },
+        {
+          "id": "SOFTWARE-002",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "employee's manager, software owner, or IT department",
+            "approval process"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 4307
+        },
+        {
+          "id": "SOFTWARE-003",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "approved software distribution method",
+            "installation error message"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 3912
+        },
+        {
+          "id": "SOFTWARE-004",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "license is unavailable or expired",
+            "license verification"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 4244
+        },
+        {
+          "id": "SECURITY-001",
+          "document_hit": true,
+          "document_hit_rank": 2,
+          "matched_evidence": [
+            "Do not click unexpected links",
+            "Do not open suspicious attachments"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 4587
+        },
+        {
+          "id": "SECURITY-002",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "Report the incident immediately",
+            "device asset identifier"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 4910
+        },
+        {
+          "id": "SECURITY-003",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "Record the alert message",
+            "disabling the security control"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 4590
+        },
+        {
+          "id": "SECURITY-004",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "brief description of what happened",
+            "approximate time the incident was noticed"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 4580
+        }
+      ]
+    },
+    "8": {
+      "metrics": {
+        "document_hit_rate": 1.0,
+        "evidence_completeness_rate": 1.0,
+        "mean_evidence_coverage": 1.0,
+        "average_context_characters": 7049.84
+      },
+      "queries": [
+        {
+          "id": "PWD-001",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "company identity portal",
+            "Forgot Password"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 6891
+        },
+        {
+          "id": "PWD-002",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "company identity portal",
+            "identity verification"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 6391
+        },
+        {
+          "id": "PWD-003",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "reset email does not arrive within 10 minutes",
+            "contact the IT Service Desk"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 7036
+        },
+        {
+          "id": "PWD-004",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "company identity portal",
+            "Create a new password"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 6383
+        },
+        {
+          "id": "VPN-001",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "internet connection is working",
+            "latest approved VPN client"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 7464
+        },
+        {
+          "id": "VPN-002",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "Restart the VPN client",
+            "Restart your computer"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 7464
+        },
+        {
+          "id": "VPN-003",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "Verify your company login credentials",
+            "error message"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 7458
+        },
+        {
+          "id": "VPN-004",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "latest approved VPN client",
+            "Restart the VPN client"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 7463
+        },
+        {
+          "id": "PAY-001",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "official payroll portal",
+            "Salary Statements"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 5996
+        },
+        {
+          "id": "PAY-002",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "company account",
+            "multi-factor authentication"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 6885
+        },
+        {
+          "id": "PAY-003",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "Salary Statements",
+            "required payroll month"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 6920
+        },
+        {
+          "id": "PAY-004",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "official payroll portal",
+            "contact the HR or Payroll Support Team"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 6384
+        },
+        {
+          "id": "EMAIL-001",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "official webmail portal",
+            "company-issued email address"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 7027
+        },
+        {
+          "id": "EMAIL-002",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "internet connection is working",
+            "refresh or synchronization option"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 6527
+        },
+        {
+          "id": "EMAIL-003",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "recipient email address is correct",
+            "Retry sending the message"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 7069
+        },
+        {
+          "id": "EMAIL-004",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "approved security reporting process",
+            "Never share company email passwords"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 7027
+        },
+        {
+          "id": "LAPTOP-001",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "Close applications that are not currently required",
+            "restart the laptop"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 7909
+        },
+        {
+          "id": "LAPTOP-002",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "power adapter is securely connected",
+            "power outlet is working"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 7255
+        },
+        {
+          "id": "LAPTOP-003",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "permission to access the device",
+            "correct camera or microphone is selected"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 7258
+        },
+        {
+          "id": "LAPTOP-004",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "approved update mechanism",
+            "displayed error message"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 7909
+        },
+        {
+          "id": "PRINTER-001",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "printer is powered on",
+            "correct printer is selected"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 7766
+        },
+        {
+          "id": "PRINTER-002",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "Open the printer queue",
+            "Cancel duplicate or failed jobs if permitted"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 7830
+        },
+        {
+          "id": "PRINTER-003",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "Remove visible jammed paper carefully",
+            "incorrectly loaded or damaged paper"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 7823
+        },
+        {
+          "id": "PRINTER-004",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "low toner or ink",
+            "Print a test page"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 7378
+        },
+        {
+          "id": "SOFTWARE-001",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "approved IT service request process",
+            "Business purpose and intended use"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 5824
+        },
+        {
+          "id": "SOFTWARE-002",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "employee's manager, software owner, or IT department",
+            "approval process"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 6375
+        },
+        {
+          "id": "SOFTWARE-003",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "approved software distribution method",
+            "installation error message"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 6904
+        },
+        {
+          "id": "SOFTWARE-004",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "license is unavailable or expired",
+            "license verification"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 6182
+        },
+        {
+          "id": "SECURITY-001",
+          "document_hit": true,
+          "document_hit_rank": 2,
+          "matched_evidence": [
+            "Do not click unexpected links",
+            "Do not open suspicious attachments"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 7027
+        },
+        {
+          "id": "SECURITY-002",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "Report the incident immediately",
+            "device asset identifier"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 7360
+        },
+        {
+          "id": "SECURITY-003",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "Record the alert message",
+            "disabling the security control"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 7572
+        },
+        {
+          "id": "SECURITY-004",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "brief description of what happened",
+            "approximate time the incident was noticed"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 6838
+        }
+      ]
+    },
+    "10": {
+      "metrics": {
+        "document_hit_rate": 1.0,
+        "evidence_completeness_rate": 1.0,
+        "mean_evidence_coverage": 1.0,
+        "average_context_characters": 8854.06
+      },
+      "queries": [
+        {
+          "id": "PWD-001",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "company identity portal",
+            "Forgot Password"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 8824
+        },
+        {
+          "id": "PWD-002",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "company identity portal",
+            "identity verification"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 8315
+        },
+        {
+          "id": "PWD-003",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "reset email does not arrive within 10 minutes",
+            "contact the IT Service Desk"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 8523
+        },
+        {
+          "id": "PWD-004",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "company identity portal",
+            "Create a new password"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 7983
+        },
+        {
+          "id": "VPN-001",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "internet connection is working",
+            "latest approved VPN client"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 8915
+        },
+        {
+          "id": "VPN-002",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "Restart the VPN client",
+            "Restart your computer"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 8908
+        },
+        {
+          "id": "VPN-003",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "Verify your company login credentials",
+            "error message"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 9391
+        },
+        {
+          "id": "VPN-004",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "latest approved VPN client",
+            "Restart the VPN client"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 9453
+        },
+        {
+          "id": "PAY-001",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "official payroll portal",
+            "Salary Statements"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 7985
+        },
+        {
+          "id": "PAY-002",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "company account",
+            "multi-factor authentication"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 8879
+        },
+        {
+          "id": "PAY-003",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "Salary Statements",
+            "required payroll month"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 8372
+        },
+        {
+          "id": "PAY-004",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "official payroll portal",
+            "contact the HR or Payroll Support Team"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 8378
+        },
+        {
+          "id": "EMAIL-001",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "official webmail portal",
+            "company-issued email address"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 8493
+        },
+        {
+          "id": "EMAIL-002",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "internet connection is working",
+            "refresh or synchronization option"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 8521
+        },
+        {
+          "id": "EMAIL-003",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "recipient email address is correct",
+            "Retry sending the message"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 9065
+        },
+        {
+          "id": "EMAIL-004",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "approved security reporting process",
+            "Never share company email passwords"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 9021
+        },
+        {
+          "id": "LAPTOP-001",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "Close applications that are not currently required",
+            "restart the laptop"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 9390
+        },
+        {
+          "id": "LAPTOP-002",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "power adapter is securely connected",
+            "power outlet is working"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 9246
+        },
+        {
+          "id": "LAPTOP-003",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "permission to access the device",
+            "correct camera or microphone is selected"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 9247
+        },
+        {
+          "id": "LAPTOP-004",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "approved update mechanism",
+            "displayed error message"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 9390
+        },
+        {
+          "id": "PRINTER-001",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "printer is powered on",
+            "correct printer is selected"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 9761
+        },
+        {
+          "id": "PRINTER-002",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "Open the printer queue",
+            "Cancel duplicate or failed jobs if permitted"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 9315
+        },
+        {
+          "id": "PRINTER-003",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "Remove visible jammed paper carefully",
+            "incorrectly loaded or damaged paper"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 9211
+        },
+        {
+          "id": "PRINTER-004",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "low toner or ink",
+            "Print a test page"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 8865
+        },
+        {
+          "id": "SOFTWARE-001",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "approved IT service request process",
+            "Business purpose and intended use"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 7757
+        },
+        {
+          "id": "SOFTWARE-002",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "employee's manager, software owner, or IT department",
+            "approval process"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 8299
+        },
+        {
+          "id": "SOFTWARE-003",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "approved software distribution method",
+            "installation error message"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 8893
+        },
+        {
+          "id": "SOFTWARE-004",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "license is unavailable or expired",
+            "license verification"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 8178
+        },
+        {
+          "id": "SECURITY-001",
+          "document_hit": true,
+          "document_hit_rank": 2,
+          "matched_evidence": [
+            "Do not click unexpected links",
+            "Do not open suspicious attachments"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 9024
+        },
+        {
+          "id": "SECURITY-002",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "Report the incident immediately",
+            "device asset identifier"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 9345
+        },
+        {
+          "id": "SECURITY-003",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "Record the alert message",
+            "disabling the security control"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 9559
+        },
+        {
+          "id": "SECURITY-004",
+          "document_hit": true,
+          "document_hit_rank": 1,
+          "matched_evidence": [
+            "brief description of what happened",
+            "approximate time the incident was noticed"
+          ],
+          "missing_evidence": [],
+          "evidence_coverage": 1.0,
+          "context_characters": 8824
+        }
+      ]
+    }
+  }
+}

@@ -21,11 +21,23 @@ def test_engine():
         poolclass=StaticPool,
     )
 
-    Base.metadata.create_all(bind=engine)
+    Base.metadata.create_all(
+        bind=engine,
+        tables=[
+            User.__table__,
+            Ticket.__table__,
+        ],
+    )
 
     yield engine
 
-    Base.metadata.drop_all(bind=engine)
+    Base.metadata.drop_all(
+            bind=engine,
+            tables=[
+                User.__table__,
+                Ticket.__table__,
+            ],
+        )
     engine.dispose()
 
 

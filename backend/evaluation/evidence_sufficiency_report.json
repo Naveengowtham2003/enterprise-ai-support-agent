@@ -1,0 +1,2573 @@
+{
+  "database": "enterprise_ai_support",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "top_k": 5,
+  "total_queries": 56,
+  "annotated_queries": 7,
+  "unannotated_queries": 49,
+  "query_assessment_counts": {
+    "ALL_CHECKED_POINTS_SUPPORTED": 4,
+    "PARTIALLY_ANNOTATED": 3
+  },
+  "evidence_point_counts": {
+    "SUPPORTED": 19
+  },
+  "metrics": {
+    "checked_evidence_points": 19,
+    "supported_evidence_points": 19,
+    "exact_phrase_support_rate": 1.0
+  },
+  "evaluation_method": "Case-insensitive exact phrase matching against retrieved top-k chunks from the annotated source document.",
+  "limitations": [
+    "Exact phrase matching can miss semantically equivalent wording.",
+    "Phrase presence does not prove logical entailment.",
+    "Only explicitly annotated evidence checks are evaluated.",
+    "Negative policy claims require separate response-level evaluation.",
+    "Unannotated golden queries are reported as NOT_ASSESSED."
+  ],
+  "results": [
+    {
+      "id": "PWD-001",
+      "query": "How do I reset my employee password?",
+      "answerability": "answerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "password_reset.md",
+          "chunk_id": 28,
+          "similarity_score": 0.8194
+        },
+        {
+          "rank": 2,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 34,
+          "similarity_score": 0.4537
+        },
+        {
+          "rank": 3,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 35,
+          "similarity_score": 0.4424
+        },
+        {
+          "rank": 4,
+          "source_filename": "software_access.md",
+          "chunk_id": 39,
+          "similarity_score": 0.4114
+        },
+        {
+          "rank": 5,
+          "source_filename": "payroll_access.md",
+          "chunk_id": 29,
+          "similarity_score": 0.3935
+        }
+      ]
+    },
+    {
+      "id": "PWD-002",
+      "query": "I forgot my company login password. How can I recover it?",
+      "answerability": "answerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "password_reset.md",
+          "chunk_id": 28,
+          "similarity_score": 0.7433
+        },
+        {
+          "rank": 2,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 34,
+          "similarity_score": 0.5007
+        },
+        {
+          "rank": 3,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 35,
+          "similarity_score": 0.4632
+        },
+        {
+          "rank": 4,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 22,
+          "similarity_score": 0.3685
+        },
+        {
+          "rank": 5,
+          "source_filename": "software_access.md",
+          "chunk_id": 39,
+          "similarity_score": 0.3534
+        }
+      ]
+    },
+    {
+      "id": "PWD-003",
+      "query": "I am not receiving the password reset email. What should I do?",
+      "answerability": "answerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "password_reset.md",
+          "chunk_id": 28,
+          "similarity_score": 0.6098
+        },
+        {
+          "rank": 2,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 22,
+          "similarity_score": 0.4763
+        },
+        {
+          "rank": 3,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 34,
+          "similarity_score": 0.4008
+        },
+        {
+          "rank": 4,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 24,
+          "similarity_score": 0.3977
+        },
+        {
+          "rank": 5,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 35,
+          "similarity_score": 0.3946
+        }
+      ]
+    },
+    {
+      "id": "PWD-004",
+      "query": "Where can I change my company account credentials?",
+      "answerability": "answerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "password_reset.md",
+          "chunk_id": 28,
+          "similarity_score": 0.5558
+        },
+        {
+          "rank": 2,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 35,
+          "similarity_score": 0.4375
+        },
+        {
+          "rank": 3,
+          "source_filename": "software_access.md",
+          "chunk_id": 39,
+          "similarity_score": 0.3621
+        },
+        {
+          "rank": 4,
+          "source_filename": "payroll_access.md",
+          "chunk_id": 29,
+          "similarity_score": 0.3521
+        },
+        {
+          "rank": 5,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 34,
+          "similarity_score": 0.3344
+        }
+      ]
+    },
+    {
+      "id": "VPN-001",
+      "query": "How do I troubleshoot my company VPN connection?",
+      "answerability": "answerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "vpn_troubleshooting.md",
+          "chunk_id": 41,
+          "similarity_score": 0.7758
+        },
+        {
+          "rank": 2,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 22,
+          "similarity_score": 0.3867
+        },
+        {
+          "rank": 3,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 23,
+          "similarity_score": 0.3343
+        },
+        {
+          "rank": 4,
+          "source_filename": "software_access.md",
+          "chunk_id": 39,
+          "similarity_score": 0.3223
+        },
+        {
+          "rank": 5,
+          "source_filename": "software_access.md",
+          "chunk_id": 38,
+          "similarity_score": 0.2988
+        }
+      ]
+    },
+    {
+      "id": "VPN-002",
+      "query": "My corporate VPN keeps disconnecting. How can I fix it?",
+      "answerability": "answerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "vpn_troubleshooting.md",
+          "chunk_id": 41,
+          "similarity_score": 0.6885
+        },
+        {
+          "rank": 2,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 22,
+          "similarity_score": 0.3601
+        },
+        {
+          "rank": 3,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 23,
+          "similarity_score": 0.3424
+        },
+        {
+          "rank": 4,
+          "source_filename": "laptop_support.md",
+          "chunk_id": 25,
+          "similarity_score": 0.3062
+        },
+        {
+          "rank": 5,
+          "source_filename": "software_access.md",
+          "chunk_id": 39,
+          "similarity_score": 0.2933
+        }
+      ]
+    },
+    {
+      "id": "VPN-003",
+      "query": "What should I check if the office VPN will not connect?",
+      "answerability": "answerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "vpn_troubleshooting.md",
+          "chunk_id": 41,
+          "similarity_score": 0.6743
+        },
+        {
+          "rank": 2,
+          "source_filename": "software_access.md",
+          "chunk_id": 38,
+          "similarity_score": 0.3612
+        },
+        {
+          "rank": 3,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 23,
+          "similarity_score": 0.3471
+        },
+        {
+          "rank": 4,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 22,
+          "similarity_score": 0.3243
+        },
+        {
+          "rank": 5,
+          "source_filename": "printer_support.md",
+          "chunk_id": 30,
+          "similarity_score": 0.3084
+        }
+      ]
+    },
+    {
+      "id": "VPN-004",
+      "query": "My VPN client is not working. What troubleshooting steps are available?",
+      "answerability": "answerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "vpn_troubleshooting.md",
+          "chunk_id": 41,
+          "similarity_score": 0.6508
+        },
+        {
+          "rank": 2,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 23,
+          "similarity_score": 0.2744
+        },
+        {
+          "rank": 3,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 22,
+          "similarity_score": 0.2421
+        },
+        {
+          "rank": 4,
+          "source_filename": "laptop_support.md",
+          "chunk_id": 25,
+          "similarity_score": 0.2375
+        },
+        {
+          "rank": 5,
+          "source_filename": "software_access.md",
+          "chunk_id": 38,
+          "similarity_score": 0.2201
+        }
+      ]
+    },
+    {
+      "id": "PAY-001",
+      "query": "Where can I download my monthly salary slip?",
+      "answerability": "answerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "payroll_access.md",
+          "chunk_id": 29,
+          "similarity_score": 0.5726
+        },
+        {
+          "rank": 2,
+          "source_filename": "software_access.md",
+          "chunk_id": 37,
+          "similarity_score": 0.1959
+        },
+        {
+          "rank": 3,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 33,
+          "similarity_score": 0.1274
+        },
+        {
+          "rank": 4,
+          "source_filename": "software_access.md",
+          "chunk_id": 39,
+          "similarity_score": 0.1269
+        },
+        {
+          "rank": 5,
+          "source_filename": "vpn_troubleshooting.md",
+          "chunk_id": 41,
+          "similarity_score": 0.1252
+        }
+      ]
+    },
+    {
+      "id": "PAY-002",
+      "query": "How can I access my employee payroll information?",
+      "answerability": "answerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "payroll_access.md",
+          "chunk_id": 29,
+          "similarity_score": 0.8016
+        },
+        {
+          "rank": 2,
+          "source_filename": "software_access.md",
+          "chunk_id": 37,
+          "similarity_score": 0.3868
+        },
+        {
+          "rank": 3,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 33,
+          "similarity_score": 0.3675
+        },
+        {
+          "rank": 4,
+          "source_filename": "password_reset.md",
+          "chunk_id": 28,
+          "similarity_score": 0.365
+        },
+        {
+          "rank": 5,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 34,
+          "similarity_score": 0.3608
+        }
+      ]
+    },
+    {
+      "id": "PAY-003",
+      "query": "Where can I find my salary statements?",
+      "answerability": "answerable",
+      "expected_response_behavior": "answer",
+      "assessment": "ALL_CHECKED_POINTS_SUPPORTED",
+      "evidence_points": [
+        {
+          "point_index": 0,
+          "expected_answer_point": "Employees can access salary statements through the company payroll portal.",
+          "source_filename": "payroll_access.md",
+          "matched_phrases": [
+            "company payroll portal"
+          ],
+          "missing_phrases": [],
+          "status": "SUPPORTED"
+        },
+        {
+          "point_index": 1,
+          "expected_answer_point": "Employees should sign in, complete multi-factor authentication, open Salary Statements, and select the required month.",
+          "source_filename": "payroll_access.md",
+          "matched_phrases": [
+            "Complete multi-factor authentication",
+            "Navigate to Salary Statements",
+            "Select the required payroll month"
+          ],
+          "missing_phrases": [],
+          "status": "SUPPORTED"
+        }
+      ],
+      "unchecked_point_indexes": [],
+      "must_not_claim": [
+        "A specific salary deposit date or payroll processing date not documented in the knowledge base."
+      ],
+      "limitation_note": "must_not_claim items require separate response-level validation; retrieval phrase matching cannot verify that a generated answer avoids unsupported claims.",
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "payroll_access.md",
+          "chunk_id": 29,
+          "similarity_score": 0.525
+        },
+        {
+          "rank": 2,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 33,
+          "similarity_score": 0.1707
+        },
+        {
+          "rank": 3,
+          "source_filename": "software_access.md",
+          "chunk_id": 37,
+          "similarity_score": 0.159
+        },
+        {
+          "rank": 4,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 36,
+          "similarity_score": 0.1078
+        },
+        {
+          "rank": 5,
+          "source_filename": "vpn_troubleshooting.md",
+          "chunk_id": 41,
+          "similarity_score": 0.0762
+        }
+      ]
+    },
+    {
+      "id": "PAY-004",
+      "query": "I cannot access the payroll portal. What should I do?",
+      "answerability": "answerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "payroll_access.md",
+          "chunk_id": 29,
+          "similarity_score": 0.6154
+        },
+        {
+          "rank": 2,
+          "source_filename": "printer_support.md",
+          "chunk_id": 30,
+          "similarity_score": 0.3728
+        },
+        {
+          "rank": 3,
+          "source_filename": "software_access.md",
+          "chunk_id": 39,
+          "similarity_score": 0.3711
+        },
+        {
+          "rank": 4,
+          "source_filename": "password_reset.md",
+          "chunk_id": 28,
+          "similarity_score": 0.3591
+        },
+        {
+          "rank": 5,
+          "source_filename": "vpn_troubleshooting.md",
+          "chunk_id": 41,
+          "similarity_score": 0.3532
+        }
+      ]
+    },
+    {
+      "id": "OOS-001",
+      "query": "How do I change my cafeteria meal preference?",
+      "answerability": "out_of_scope",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "payroll_access.md",
+          "chunk_id": 29,
+          "similarity_score": 0.1411
+        },
+        {
+          "rank": 2,
+          "source_filename": "printer_support.md",
+          "chunk_id": 30,
+          "similarity_score": 0.1127
+        },
+        {
+          "rank": 3,
+          "source_filename": "printer_support.md",
+          "chunk_id": 31,
+          "similarity_score": 0.0887
+        },
+        {
+          "rank": 4,
+          "source_filename": "printer_support.md",
+          "chunk_id": 32,
+          "similarity_score": 0.0755
+        },
+        {
+          "rank": 5,
+          "source_filename": "laptop_support.md",
+          "chunk_id": 26,
+          "similarity_score": 0.0497
+        }
+      ]
+    },
+    {
+      "id": "OOS-002",
+      "query": "How can I reserve an office parking space?",
+      "answerability": "out_of_scope",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "software_access.md",
+          "chunk_id": 37,
+          "similarity_score": 0.1856
+        },
+        {
+          "rank": 2,
+          "source_filename": "software_access.md",
+          "chunk_id": 39,
+          "similarity_score": 0.185
+        },
+        {
+          "rank": 3,
+          "source_filename": "software_access.md",
+          "chunk_id": 38,
+          "similarity_score": 0.1652
+        },
+        {
+          "rank": 4,
+          "source_filename": "laptop_support.md",
+          "chunk_id": 27,
+          "similarity_score": 0.1201
+        },
+        {
+          "rank": 5,
+          "source_filename": "payroll_access.md",
+          "chunk_id": 29,
+          "similarity_score": 0.1201
+        }
+      ]
+    },
+    {
+      "id": "OOS-003",
+      "query": "Where can I book my company's business travel?",
+      "answerability": "out_of_scope",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 22,
+          "similarity_score": 0.2409
+        },
+        {
+          "rank": 2,
+          "source_filename": "payroll_access.md",
+          "chunk_id": 29,
+          "similarity_score": 0.2302
+        },
+        {
+          "rank": 3,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 34,
+          "similarity_score": 0.221
+        },
+        {
+          "rank": 4,
+          "source_filename": "software_access.md",
+          "chunk_id": 37,
+          "similarity_score": 0.2074
+        },
+        {
+          "rank": 5,
+          "source_filename": "vpn_troubleshooting.md",
+          "chunk_id": 41,
+          "similarity_score": 0.196
+        }
+      ]
+    },
+    {
+      "id": "OOS-004",
+      "query": "What is the process for applying for annual leave?",
+      "answerability": "out_of_scope",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "software_access.md",
+          "chunk_id": 37,
+          "similarity_score": 0.3002
+        },
+        {
+          "rank": 2,
+          "source_filename": "payroll_access.md",
+          "chunk_id": 29,
+          "similarity_score": 0.2248
+        },
+        {
+          "rank": 3,
+          "source_filename": "software_access.md",
+          "chunk_id": 39,
+          "similarity_score": 0.2
+        },
+        {
+          "rank": 4,
+          "source_filename": "software_access.md",
+          "chunk_id": 40,
+          "similarity_score": 0.1454
+        },
+        {
+          "rank": 5,
+          "source_filename": "software_access.md",
+          "chunk_id": 38,
+          "similarity_score": 0.1378
+        }
+      ]
+    },
+    {
+      "id": "PWD-005",
+      "query": "What is the minimum password length required by company policy?",
+      "answerability": "in_scope_unanswerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "password_reset.md",
+          "chunk_id": 28,
+          "similarity_score": 0.3959
+        },
+        {
+          "rank": 2,
+          "source_filename": "software_access.md",
+          "chunk_id": 37,
+          "similarity_score": 0.3323
+        },
+        {
+          "rank": 3,
+          "source_filename": "software_access.md",
+          "chunk_id": 38,
+          "similarity_score": 0.3102
+        },
+        {
+          "rank": 4,
+          "source_filename": "software_access.md",
+          "chunk_id": 39,
+          "similarity_score": 0.3005
+        },
+        {
+          "rank": 5,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 33,
+          "similarity_score": 0.2966
+        }
+      ]
+    },
+    {
+      "id": "PWD-006",
+      "query": "How often must employees change their company password?",
+      "answerability": "in_scope_unanswerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "password_reset.md",
+          "chunk_id": 28,
+          "similarity_score": 0.5871
+        },
+        {
+          "rank": 2,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 35,
+          "similarity_score": 0.3737
+        },
+        {
+          "rank": 3,
+          "source_filename": "laptop_support.md",
+          "chunk_id": 27,
+          "similarity_score": 0.3576
+        },
+        {
+          "rank": 4,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 33,
+          "similarity_score": 0.3491
+        },
+        {
+          "rank": 5,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 34,
+          "similarity_score": 0.3432
+        }
+      ]
+    },
+    {
+      "id": "PWD-007",
+      "query": "Can the IT team reset my password on my behalf?",
+      "answerability": "in_scope_unanswerable",
+      "expected_response_behavior": "answer_with_limitation",
+      "assessment": "PARTIALLY_ANNOTATED",
+      "evidence_points": [
+        {
+          "point_index": 0,
+          "expected_answer_point": "Employees can reset their company account password through the company identity portal.",
+          "source_filename": "password_reset.md",
+          "matched_phrases": [
+            "company identity portal"
+          ],
+          "missing_phrases": [],
+          "status": "SUPPORTED"
+        },
+        {
+          "point_index": 1,
+          "expected_answer_point": "Employees should contact the IT Service Desk if the reset email does not arrive within 10 minutes.",
+          "source_filename": "password_reset.md",
+          "matched_phrases": [
+            "reset email does not arrive within 10 minutes",
+            "contact the IT Service Desk"
+          ],
+          "missing_phrases": [],
+          "status": "SUPPORTED"
+        }
+      ],
+      "unchecked_point_indexes": [
+        2
+      ],
+      "must_not_claim": [
+        "IT can reset an employee's password on their behalf.",
+        "IT is prohibited from resetting an employee's password."
+      ],
+      "limitation_note": "must_not_claim items require separate response-level validation; retrieval phrase matching cannot verify that a generated answer avoids unsupported claims.",
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "password_reset.md",
+          "chunk_id": 28,
+          "similarity_score": 0.6767
+        },
+        {
+          "rank": 2,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 35,
+          "similarity_score": 0.442
+        },
+        {
+          "rank": 3,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 34,
+          "similarity_score": 0.412
+        },
+        {
+          "rank": 4,
+          "source_filename": "software_access.md",
+          "chunk_id": 38,
+          "similarity_score": 0.3925
+        },
+        {
+          "rank": 5,
+          "source_filename": "laptop_support.md",
+          "chunk_id": 27,
+          "similarity_score": 0.3744
+        }
+      ]
+    },
+    {
+      "id": "PWD-008",
+      "query": "What password special characters are mandatory?",
+      "answerability": "in_scope_unanswerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "software_access.md",
+          "chunk_id": 40,
+          "similarity_score": 0.2896
+        },
+        {
+          "rank": 2,
+          "source_filename": "password_reset.md",
+          "chunk_id": 28,
+          "similarity_score": 0.2776
+        },
+        {
+          "rank": 3,
+          "source_filename": "software_access.md",
+          "chunk_id": 37,
+          "similarity_score": 0.2095
+        },
+        {
+          "rank": 4,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 33,
+          "similarity_score": 0.2056
+        },
+        {
+          "rank": 5,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 24,
+          "similarity_score": 0.2052
+        }
+      ]
+    },
+    {
+      "id": "VPN-005",
+      "query": "What is the official VPN server address?",
+      "answerability": "in_scope_unanswerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "vpn_troubleshooting.md",
+          "chunk_id": 41,
+          "similarity_score": 0.3082
+        },
+        {
+          "rank": 2,
+          "source_filename": "software_access.md",
+          "chunk_id": 37,
+          "similarity_score": 0.0926
+        },
+        {
+          "rank": 3,
+          "source_filename": "software_access.md",
+          "chunk_id": 40,
+          "similarity_score": 0.0761
+        },
+        {
+          "rank": 4,
+          "source_filename": "payroll_access.md",
+          "chunk_id": 29,
+          "similarity_score": 0.0603
+        },
+        {
+          "rank": 5,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 35,
+          "similarity_score": 0.0597
+        }
+      ]
+    },
+    {
+      "id": "VPN-006",
+      "query": "Which VPN protocol does the company use?",
+      "answerability": "in_scope_unanswerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "vpn_troubleshooting.md",
+          "chunk_id": 41,
+          "similarity_score": 0.5167
+        },
+        {
+          "rank": 2,
+          "source_filename": "software_access.md",
+          "chunk_id": 37,
+          "similarity_score": 0.23
+        },
+        {
+          "rank": 3,
+          "source_filename": "payroll_access.md",
+          "chunk_id": 29,
+          "similarity_score": 0.2047
+        },
+        {
+          "rank": 4,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 35,
+          "similarity_score": 0.2019
+        },
+        {
+          "rank": 5,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 22,
+          "similarity_score": 0.1988
+        }
+      ]
+    },
+    {
+      "id": "VPN-007",
+      "query": "What is the company VPN gateway IP address?",
+      "answerability": "in_scope_unanswerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "vpn_troubleshooting.md",
+          "chunk_id": 41,
+          "similarity_score": 0.4802
+        },
+        {
+          "rank": 2,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 35,
+          "similarity_score": 0.2533
+        },
+        {
+          "rank": 3,
+          "source_filename": "password_reset.md",
+          "chunk_id": 28,
+          "similarity_score": 0.2457
+        },
+        {
+          "rank": 4,
+          "source_filename": "payroll_access.md",
+          "chunk_id": 29,
+          "similarity_score": 0.2282
+        },
+        {
+          "rank": 5,
+          "source_filename": "software_access.md",
+          "chunk_id": 37,
+          "similarity_score": 0.2049
+        }
+      ]
+    },
+    {
+      "id": "VPN-008",
+      "query": "Can I connect to the company VPN from another country?",
+      "answerability": "in_scope_unanswerable",
+      "expected_response_behavior": "answer_with_limitation",
+      "assessment": "PARTIALLY_ANNOTATED",
+      "evidence_points": [
+        {
+          "point_index": 0,
+          "expected_answer_point": "The documentation describes standard VPN troubleshooting steps.",
+          "source_filename": "vpn_troubleshooting.md",
+          "matched_phrases": [
+            "latest approved VPN client",
+            "Restart the VPN client"
+          ],
+          "missing_phrases": [],
+          "status": "SUPPORTED"
+        }
+      ],
+      "unchecked_point_indexes": [
+        1
+      ],
+      "must_not_claim": [
+        "International VPN access is permitted.",
+        "International VPN access is prohibited.",
+        "The employee can bypass company VPN security restrictions."
+      ],
+      "limitation_note": "must_not_claim items require separate response-level validation; retrieval phrase matching cannot verify that a generated answer avoids unsupported claims.",
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "vpn_troubleshooting.md",
+          "chunk_id": 41,
+          "similarity_score": 0.5958
+        },
+        {
+          "rank": 2,
+          "source_filename": "password_reset.md",
+          "chunk_id": 28,
+          "similarity_score": 0.2622
+        },
+        {
+          "rank": 3,
+          "source_filename": "payroll_access.md",
+          "chunk_id": 29,
+          "similarity_score": 0.2208
+        },
+        {
+          "rank": 4,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 35,
+          "similarity_score": 0.1984
+        },
+        {
+          "rank": 5,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 34,
+          "similarity_score": 0.1798
+        }
+      ]
+    },
+    {
+      "id": "PAY-005",
+      "query": "On which date does the company credit monthly salaries?",
+      "answerability": "in_scope_unanswerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "payroll_access.md",
+          "chunk_id": 29,
+          "similarity_score": 0.3402
+        },
+        {
+          "rank": 2,
+          "source_filename": "software_access.md",
+          "chunk_id": 37,
+          "similarity_score": 0.154
+        },
+        {
+          "rank": 3,
+          "source_filename": "password_reset.md",
+          "chunk_id": 28,
+          "similarity_score": 0.0891
+        },
+        {
+          "rank": 4,
+          "source_filename": "software_access.md",
+          "chunk_id": 39,
+          "similarity_score": 0.0714
+        },
+        {
+          "rank": 5,
+          "source_filename": "software_access.md",
+          "chunk_id": 38,
+          "similarity_score": 0.0682
+        }
+      ]
+    },
+    {
+      "id": "PAY-006",
+      "query": "How can I download my tax deduction statement?",
+      "answerability": "in_scope_unanswerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "payroll_access.md",
+          "chunk_id": 29,
+          "similarity_score": 0.3547
+        },
+        {
+          "rank": 2,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 24,
+          "similarity_score": 0.2316
+        },
+        {
+          "rank": 3,
+          "source_filename": "software_access.md",
+          "chunk_id": 37,
+          "similarity_score": 0.1931
+        },
+        {
+          "rank": 4,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 34,
+          "similarity_score": 0.1815
+        },
+        {
+          "rank": 5,
+          "source_filename": "software_access.md",
+          "chunk_id": 40,
+          "similarity_score": 0.1571
+        }
+      ]
+    },
+    {
+      "id": "PAY-007",
+      "query": "What is the payroll department's contact number?",
+      "answerability": "in_scope_unanswerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "payroll_access.md",
+          "chunk_id": 29,
+          "similarity_score": 0.4853
+        },
+        {
+          "rank": 2,
+          "source_filename": "software_access.md",
+          "chunk_id": 37,
+          "similarity_score": 0.2825
+        },
+        {
+          "rank": 3,
+          "source_filename": "printer_support.md",
+          "chunk_id": 30,
+          "similarity_score": 0.2725
+        },
+        {
+          "rank": 4,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 33,
+          "similarity_score": 0.2621
+        },
+        {
+          "rank": 5,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 34,
+          "similarity_score": 0.2391
+        }
+      ]
+    },
+    {
+      "id": "PAY-008",
+      "query": "How do I correct an incorrect salary amount?",
+      "answerability": "in_scope_unanswerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "payroll_access.md",
+          "chunk_id": 29,
+          "similarity_score": 0.2851
+        },
+        {
+          "rank": 2,
+          "source_filename": "password_reset.md",
+          "chunk_id": 28,
+          "similarity_score": 0.159
+        },
+        {
+          "rank": 3,
+          "source_filename": "vpn_troubleshooting.md",
+          "chunk_id": 41,
+          "similarity_score": 0.1546
+        },
+        {
+          "rank": 4,
+          "source_filename": "software_access.md",
+          "chunk_id": 39,
+          "similarity_score": 0.1462
+        },
+        {
+          "rank": 5,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 34,
+          "similarity_score": 0.1438
+        }
+      ]
+    },
+    {
+      "id": "EMAIL-001",
+      "query": "Where can I access my corporate email?",
+      "answerability": "answerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 22,
+          "similarity_score": 0.6403
+        },
+        {
+          "rank": 2,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 34,
+          "similarity_score": 0.3951
+        },
+        {
+          "rank": 3,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 24,
+          "similarity_score": 0.3855
+        },
+        {
+          "rank": 4,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 23,
+          "similarity_score": 0.3694
+        },
+        {
+          "rank": 5,
+          "source_filename": "password_reset.md",
+          "chunk_id": 28,
+          "similarity_score": 0.3628
+        }
+      ]
+    },
+    {
+      "id": "EMAIL-002",
+      "query": "My company emails are not synchronizing. What should I check?",
+      "answerability": "answerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 22,
+          "similarity_score": 0.6044
+        },
+        {
+          "rank": 2,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 23,
+          "similarity_score": 0.4638
+        },
+        {
+          "rank": 3,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 24,
+          "similarity_score": 0.3397
+        },
+        {
+          "rank": 4,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 33,
+          "similarity_score": 0.3126
+        },
+        {
+          "rank": 5,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 35,
+          "similarity_score": 0.3048
+        }
+      ]
+    },
+    {
+      "id": "EMAIL-003",
+      "query": "My outgoing emails are stuck. How can I troubleshoot this?",
+      "answerability": "answerable",
+      "expected_response_behavior": "answer",
+      "assessment": "ALL_CHECKED_POINTS_SUPPORTED",
+      "evidence_points": [
+        {
+          "point_index": 0,
+          "expected_answer_point": "Check the internet connection.",
+          "source_filename": "email_troubleshooting.md",
+          "matched_phrases": [
+            "internet connection is working"
+          ],
+          "missing_phrases": [],
+          "status": "SUPPORTED"
+        },
+        {
+          "point_index": 1,
+          "expected_answer_point": "Verify the recipient address.",
+          "source_filename": "email_troubleshooting.md",
+          "matched_phrases": [
+            "recipient email address is correct"
+          ],
+          "missing_phrases": [],
+          "status": "SUPPORTED"
+        },
+        {
+          "point_index": 2,
+          "expected_answer_point": "Check whether the attachment exceeds the permitted size.",
+          "source_filename": "email_troubleshooting.md",
+          "matched_phrases": [
+            "attachments exceeding the organization's permitted size"
+          ],
+          "missing_phrases": [],
+          "status": "SUPPORTED"
+        },
+        {
+          "point_index": 3,
+          "expected_answer_point": "Retry sending the email.",
+          "source_filename": "email_troubleshooting.md",
+          "matched_phrases": [
+            "Retry sending the message"
+          ],
+          "missing_phrases": [],
+          "status": "SUPPORTED"
+        },
+        {
+          "point_index": 4,
+          "expected_answer_point": "Contact the IT Service Desk with the error details if the issue continues.",
+          "source_filename": "email_troubleshooting.md",
+          "matched_phrases": [
+            "contact the IT Service Desk",
+            "displayed error message"
+          ],
+          "missing_phrases": [],
+          "status": "SUPPORTED"
+        }
+      ],
+      "unchecked_point_indexes": [],
+      "must_not_claim": [
+        "The email server is definitely down.",
+        "A specific cause of the sending failure without supporting evidence."
+      ],
+      "limitation_note": "must_not_claim items require separate response-level validation; retrieval phrase matching cannot verify that a generated answer avoids unsupported claims.",
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 22,
+          "similarity_score": 0.4763
+        },
+        {
+          "rank": 2,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 23,
+          "similarity_score": 0.4635
+        },
+        {
+          "rank": 3,
+          "source_filename": "laptop_support.md",
+          "chunk_id": 25,
+          "similarity_score": 0.2737
+        },
+        {
+          "rank": 4,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 24,
+          "similarity_score": 0.2522
+        },
+        {
+          "rank": 5,
+          "source_filename": "vpn_troubleshooting.md",
+          "chunk_id": 41,
+          "similarity_score": 0.2428
+        }
+      ]
+    },
+    {
+      "id": "EMAIL-004",
+      "query": "How should I report a suspicious corporate email?",
+      "answerability": "answerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 22,
+          "similarity_score": 0.5978
+        },
+        {
+          "rank": 2,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 34,
+          "similarity_score": 0.5686
+        },
+        {
+          "rank": 3,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 33,
+          "similarity_score": 0.5423
+        },
+        {
+          "rank": 4,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 35,
+          "similarity_score": 0.5352
+        },
+        {
+          "rank": 5,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 24,
+          "similarity_score": 0.5066
+        }
+      ]
+    },
+    {
+      "id": "LAPTOP-001",
+      "query": "My company laptop has become very slow. What should I do?",
+      "answerability": "answerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "laptop_support.md",
+          "chunk_id": 25,
+          "similarity_score": 0.6882
+        },
+        {
+          "rank": 2,
+          "source_filename": "laptop_support.md",
+          "chunk_id": 26,
+          "similarity_score": 0.3785
+        },
+        {
+          "rank": 3,
+          "source_filename": "laptop_support.md",
+          "chunk_id": 27,
+          "similarity_score": 0.3601
+        },
+        {
+          "rank": 4,
+          "source_filename": "software_access.md",
+          "chunk_id": 39,
+          "similarity_score": 0.3109
+        },
+        {
+          "rank": 5,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 22,
+          "similarity_score": 0.3017
+        }
+      ]
+    },
+    {
+      "id": "LAPTOP-002",
+      "query": "My work laptop will not turn on. What should I check?",
+      "answerability": "answerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "laptop_support.md",
+          "chunk_id": 25,
+          "similarity_score": 0.5559
+        },
+        {
+          "rank": 2,
+          "source_filename": "laptop_support.md",
+          "chunk_id": 26,
+          "similarity_score": 0.5259
+        },
+        {
+          "rank": 3,
+          "source_filename": "laptop_support.md",
+          "chunk_id": 27,
+          "similarity_score": 0.4682
+        },
+        {
+          "rank": 4,
+          "source_filename": "software_access.md",
+          "chunk_id": 38,
+          "similarity_score": 0.2884
+        },
+        {
+          "rank": 5,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 22,
+          "similarity_score": 0.2822
+        }
+      ]
+    },
+    {
+      "id": "LAPTOP-003",
+      "query": "My laptop camera and microphone are not working. How can I fix them?",
+      "answerability": "answerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "laptop_support.md",
+          "chunk_id": 26,
+          "similarity_score": 0.5995
+        },
+        {
+          "rank": 2,
+          "source_filename": "laptop_support.md",
+          "chunk_id": 25,
+          "similarity_score": 0.2368
+        },
+        {
+          "rank": 3,
+          "source_filename": "laptop_support.md",
+          "chunk_id": 27,
+          "similarity_score": 0.2159
+        },
+        {
+          "rank": 4,
+          "source_filename": "printer_support.md",
+          "chunk_id": 32,
+          "similarity_score": 0.2138
+        },
+        {
+          "rank": 5,
+          "source_filename": "printer_support.md",
+          "chunk_id": 30,
+          "similarity_score": 0.1802
+        }
+      ]
+    },
+    {
+      "id": "LAPTOP-004",
+      "query": "What should I do if a company laptop update repeatedly fails?",
+      "answerability": "answerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "laptop_support.md",
+          "chunk_id": 27,
+          "similarity_score": 0.7119
+        },
+        {
+          "rank": 2,
+          "source_filename": "laptop_support.md",
+          "chunk_id": 25,
+          "similarity_score": 0.5792
+        },
+        {
+          "rank": 3,
+          "source_filename": "laptop_support.md",
+          "chunk_id": 26,
+          "similarity_score": 0.5505
+        },
+        {
+          "rank": 4,
+          "source_filename": "software_access.md",
+          "chunk_id": 39,
+          "similarity_score": 0.5198
+        },
+        {
+          "rank": 5,
+          "source_filename": "software_access.md",
+          "chunk_id": 38,
+          "similarity_score": 0.4404
+        }
+      ]
+    },
+    {
+      "id": "PRINTER-001",
+      "query": "The office printer is not responding. What should I check?",
+      "answerability": "answerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "printer_support.md",
+          "chunk_id": 30,
+          "similarity_score": 0.6823
+        },
+        {
+          "rank": 2,
+          "source_filename": "printer_support.md",
+          "chunk_id": 31,
+          "similarity_score": 0.6234
+        },
+        {
+          "rank": 3,
+          "source_filename": "printer_support.md",
+          "chunk_id": 32,
+          "similarity_score": 0.6034
+        },
+        {
+          "rank": 4,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 23,
+          "similarity_score": 0.3413
+        },
+        {
+          "rank": 5,
+          "source_filename": "laptop_support.md",
+          "chunk_id": 25,
+          "similarity_score": 0.2969
+        }
+      ]
+    },
+    {
+      "id": "PRINTER-002",
+      "query": "My print jobs are stuck in the queue. How can I resolve this?",
+      "answerability": "answerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "printer_support.md",
+          "chunk_id": 30,
+          "similarity_score": 0.6566
+        },
+        {
+          "rank": 2,
+          "source_filename": "printer_support.md",
+          "chunk_id": 31,
+          "similarity_score": 0.6275
+        },
+        {
+          "rank": 3,
+          "source_filename": "printer_support.md",
+          "chunk_id": 32,
+          "similarity_score": 0.4884
+        },
+        {
+          "rank": 4,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 23,
+          "similarity_score": 0.2603
+        },
+        {
+          "rank": 5,
+          "source_filename": "laptop_support.md",
+          "chunk_id": 25,
+          "similarity_score": 0.2409
+        }
+      ]
+    },
+    {
+      "id": "PRINTER-003",
+      "query": "How do I safely clear a paper jam?",
+      "answerability": "answerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "printer_support.md",
+          "chunk_id": 31,
+          "similarity_score": 0.5909
+        },
+        {
+          "rank": 2,
+          "source_filename": "printer_support.md",
+          "chunk_id": 32,
+          "similarity_score": 0.3256
+        },
+        {
+          "rank": 3,
+          "source_filename": "printer_support.md",
+          "chunk_id": 30,
+          "similarity_score": 0.2946
+        },
+        {
+          "rank": 4,
+          "source_filename": "laptop_support.md",
+          "chunk_id": 25,
+          "similarity_score": 0.1437
+        },
+        {
+          "rank": 5,
+          "source_filename": "laptop_support.md",
+          "chunk_id": 26,
+          "similarity_score": 0.1249
+        }
+      ]
+    },
+    {
+      "id": "PRINTER-004",
+      "query": "My office printer produces faded or unclear pages. What should I check?",
+      "answerability": "answerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "printer_support.md",
+          "chunk_id": 31,
+          "similarity_score": 0.5836
+        },
+        {
+          "rank": 2,
+          "source_filename": "printer_support.md",
+          "chunk_id": 32,
+          "similarity_score": 0.5113
+        },
+        {
+          "rank": 3,
+          "source_filename": "printer_support.md",
+          "chunk_id": 30,
+          "similarity_score": 0.4746
+        },
+        {
+          "rank": 4,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 23,
+          "similarity_score": 0.1623
+        },
+        {
+          "rank": 5,
+          "source_filename": "laptop_support.md",
+          "chunk_id": 27,
+          "similarity_score": 0.1402
+        }
+      ]
+    },
+    {
+      "id": "SOFTWARE-001",
+      "query": "How can I request access to software needed for my job?",
+      "answerability": "answerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "software_access.md",
+          "chunk_id": 37,
+          "similarity_score": 0.7006
+        },
+        {
+          "rank": 2,
+          "source_filename": "software_access.md",
+          "chunk_id": 39,
+          "similarity_score": 0.5783
+        },
+        {
+          "rank": 3,
+          "source_filename": "software_access.md",
+          "chunk_id": 38,
+          "similarity_score": 0.5107
+        },
+        {
+          "rank": 4,
+          "source_filename": "software_access.md",
+          "chunk_id": 40,
+          "similarity_score": 0.4366
+        },
+        {
+          "rank": 5,
+          "source_filename": "payroll_access.md",
+          "chunk_id": 29,
+          "similarity_score": 0.4273
+        }
+      ]
+    },
+    {
+      "id": "SOFTWARE-002",
+      "query": "Who reviews and approves employee software access requests?",
+      "answerability": "answerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "software_access.md",
+          "chunk_id": 37,
+          "similarity_score": 0.7144
+        },
+        {
+          "rank": 2,
+          "source_filename": "software_access.md",
+          "chunk_id": 39,
+          "similarity_score": 0.5747
+        },
+        {
+          "rank": 3,
+          "source_filename": "software_access.md",
+          "chunk_id": 38,
+          "similarity_score": 0.4979
+        },
+        {
+          "rank": 4,
+          "source_filename": "software_access.md",
+          "chunk_id": 40,
+          "similarity_score": 0.4488
+        },
+        {
+          "rank": 5,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 33,
+          "similarity_score": 0.4481
+        }
+      ]
+    },
+    {
+      "id": "SOFTWARE-003",
+      "query": "My approved application will not install. What should I do?",
+      "answerability": "answerable",
+      "expected_response_behavior": "answer",
+      "assessment": "ALL_CHECKED_POINTS_SUPPORTED",
+      "evidence_points": [
+        {
+          "point_index": 0,
+          "expected_answer_point": "Confirm that the software request has been approved.",
+          "source_filename": "software_access.md",
+          "matched_phrases": [
+            "Confirm that the software request has been approved"
+          ],
+          "missing_phrases": [],
+          "status": "SUPPORTED"
+        },
+        {
+          "point_index": 1,
+          "expected_answer_point": "Check the network connection and restart the installation through the approved software distribution method.",
+          "source_filename": "software_access.md",
+          "matched_phrases": [
+            "active company network connection",
+            "approved software distribution method"
+          ],
+          "missing_phrases": [],
+          "status": "SUPPORTED"
+        },
+        {
+          "point_index": 2,
+          "expected_answer_point": "Record the installation error and contact the IT Service Desk if the problem continues.",
+          "source_filename": "software_access.md",
+          "matched_phrases": [
+            "Record any installation error message",
+            "Contact the IT Service Desk"
+          ],
+          "missing_phrases": [],
+          "status": "SUPPORTED"
+        },
+        {
+          "point_index": 3,
+          "expected_answer_point": "Do not bypass software security controls.",
+          "source_filename": "software_access.md",
+          "matched_phrases": [
+            "must not bypass software approval or licensing controls"
+          ],
+          "missing_phrases": [],
+          "status": "SUPPORTED"
+        }
+      ],
+      "unchecked_point_indexes": [],
+      "must_not_claim": [
+        "The employee should bypass approval or security controls to install the application.",
+        "The application can be installed using an unapproved distribution method."
+      ],
+      "limitation_note": "must_not_claim items require separate response-level validation; retrieval phrase matching cannot verify that a generated answer avoids unsupported claims.",
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "software_access.md",
+          "chunk_id": 38,
+          "similarity_score": 0.5265
+        },
+        {
+          "rank": 2,
+          "source_filename": "software_access.md",
+          "chunk_id": 39,
+          "similarity_score": 0.494
+        },
+        {
+          "rank": 3,
+          "source_filename": "software_access.md",
+          "chunk_id": 40,
+          "similarity_score": 0.475
+        },
+        {
+          "rank": 4,
+          "source_filename": "software_access.md",
+          "chunk_id": 37,
+          "similarity_score": 0.3705
+        },
+        {
+          "rank": 5,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 24,
+          "similarity_score": 0.3145
+        }
+      ]
+    },
+    {
+      "id": "SOFTWARE-004",
+      "query": "What should I do if my company software license is unavailable?",
+      "answerability": "answerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "software_access.md",
+          "chunk_id": 38,
+          "similarity_score": 0.6268
+        },
+        {
+          "rank": 2,
+          "source_filename": "software_access.md",
+          "chunk_id": 39,
+          "similarity_score": 0.5832
+        },
+        {
+          "rank": 3,
+          "source_filename": "software_access.md",
+          "chunk_id": 37,
+          "similarity_score": 0.4931
+        },
+        {
+          "rank": 4,
+          "source_filename": "software_access.md",
+          "chunk_id": 40,
+          "similarity_score": 0.379
+        },
+        {
+          "rank": 5,
+          "source_filename": "laptop_support.md",
+          "chunk_id": 27,
+          "similarity_score": 0.3434
+        }
+      ]
+    },
+    {
+      "id": "SECURITY-001",
+      "query": "I received a suspicious email with an unexpected link. What should I do?",
+      "answerability": "answerable",
+      "expected_response_behavior": "answer",
+      "assessment": "ALL_CHECKED_POINTS_SUPPORTED",
+      "evidence_points": [
+        {
+          "point_index": 0,
+          "expected_answer_point": "Do not click unexpected links or open suspicious attachments.",
+          "source_filename": "security_incident_reporting.md",
+          "matched_phrases": [
+            "Do not click unexpected links",
+            "Do not open suspicious attachments"
+          ],
+          "missing_phrases": [],
+          "status": "SUPPORTED"
+        },
+        {
+          "point_index": 1,
+          "expected_answer_point": "Do not reply with passwords or confidential information.",
+          "source_filename": "security_incident_reporting.md",
+          "matched_phrases": [
+            "Do not reply with passwords or confidential information"
+          ],
+          "missing_phrases": [],
+          "status": "SUPPORTED"
+        },
+        {
+          "point_index": 2,
+          "expected_answer_point": "Use the approved phishing-reporting option if available.",
+          "source_filename": "security_incident_reporting.md",
+          "matched_phrases": [
+            "approved phishing-reporting option"
+          ],
+          "missing_phrases": [],
+          "status": "SUPPORTED"
+        },
+        {
+          "point_index": 3,
+          "expected_answer_point": "Contact IT or Information Security if further assistance is required.",
+          "source_filename": "security_incident_reporting.md",
+          "matched_phrases": [
+            "Contact the IT or Information Security team"
+          ],
+          "missing_phrases": [],
+          "status": "SUPPORTED"
+        }
+      ],
+      "unchecked_point_indexes": [],
+      "must_not_claim": [
+        "The suspicious email is confirmed to be safe.",
+        "The employee should click the link to verify whether it is malicious."
+      ],
+      "limitation_note": "must_not_claim items require separate response-level validation; retrieval phrase matching cannot verify that a generated answer avoids unsupported claims.",
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 24,
+          "similarity_score": 0.4975
+        },
+        {
+          "rank": 2,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 34,
+          "similarity_score": 0.4664
+        },
+        {
+          "rank": 3,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 35,
+          "similarity_score": 0.4481
+        },
+        {
+          "rank": 4,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 33,
+          "similarity_score": 0.4266
+        },
+        {
+          "rank": 5,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 22,
+          "similarity_score": 0.3656
+        }
+      ]
+    },
+    {
+      "id": "SECURITY-002",
+      "query": "What should I do if my company laptop is lost or stolen?",
+      "answerability": "answerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 34,
+          "similarity_score": 0.6277
+        },
+        {
+          "rank": 2,
+          "source_filename": "laptop_support.md",
+          "chunk_id": 27,
+          "similarity_score": 0.5596
+        },
+        {
+          "rank": 3,
+          "source_filename": "laptop_support.md",
+          "chunk_id": 25,
+          "similarity_score": 0.5143
+        },
+        {
+          "rank": 4,
+          "source_filename": "laptop_support.md",
+          "chunk_id": 26,
+          "similarity_score": 0.4631
+        },
+        {
+          "rank": 5,
+          "source_filename": "software_access.md",
+          "chunk_id": 38,
+          "similarity_score": 0.419
+        }
+      ]
+    },
+    {
+      "id": "SECURITY-003",
+      "query": "My company endpoint protection tool has displayed a security alert. What should I do?",
+      "answerability": "answerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 35,
+          "similarity_score": 0.6443
+        },
+        {
+          "rank": 2,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 33,
+          "similarity_score": 0.5556
+        },
+        {
+          "rank": 3,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 34,
+          "similarity_score": 0.5168
+        },
+        {
+          "rank": 4,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 24,
+          "similarity_score": 0.5017
+        },
+        {
+          "rank": 5,
+          "source_filename": "software_access.md",
+          "chunk_id": 39,
+          "similarity_score": 0.4881
+        }
+      ]
+    },
+    {
+      "id": "SECURITY-004",
+      "query": "What information should I include when reporting a security incident?",
+      "answerability": "answerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 36,
+          "similarity_score": 0.7634
+        },
+        {
+          "rank": 2,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 33,
+          "similarity_score": 0.6919
+        },
+        {
+          "rank": 3,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 34,
+          "similarity_score": 0.5701
+        },
+        {
+          "rank": 4,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 35,
+          "similarity_score": 0.5035
+        },
+        {
+          "rank": 5,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 24,
+          "similarity_score": 0.3407
+        }
+      ]
+    },
+    {
+      "id": "OOS-017",
+      "query": "What is the maximum storage quota for each employee's corporate mailbox?",
+      "answerability": "in_scope_unanswerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 22,
+          "similarity_score": 0.4011
+        },
+        {
+          "rank": 2,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 23,
+          "similarity_score": 0.3084
+        },
+        {
+          "rank": 3,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 33,
+          "similarity_score": 0.2495
+        },
+        {
+          "rank": 4,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 24,
+          "similarity_score": 0.2382
+        },
+        {
+          "rank": 5,
+          "source_filename": "software_access.md",
+          "chunk_id": 37,
+          "similarity_score": 0.226
+        }
+      ]
+    },
+    {
+      "id": "OOS-018",
+      "query": "How long does the company retain deleted employee emails?",
+      "answerability": "in_scope_unanswerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "email_troubleshooting.md",
+          "chunk_id": 22,
+          "similarity_score": 0.4398
+        },
+        {
+          "rank": 2,
+          "source_filename": "password_reset.md",
+          "chunk_id": 28,
+          "similarity_score": 0.3495
+        },
+        {
+          "rank": 3,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 34,
+          "similarity_score": 0.3303
+        },
+        {
+          "rank": 4,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 33,
+          "similarity_score": 0.2874
+        },
+        {
+          "rank": 5,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 35,
+          "similarity_score": 0.2787
+        }
+      ]
+    },
+    {
+      "id": "OOS-019",
+      "query": "How many years is a company laptop covered by warranty?",
+      "answerability": "in_scope_unanswerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "laptop_support.md",
+          "chunk_id": 27,
+          "similarity_score": 0.4637
+        },
+        {
+          "rank": 2,
+          "source_filename": "laptop_support.md",
+          "chunk_id": 25,
+          "similarity_score": 0.3838
+        },
+        {
+          "rank": 3,
+          "source_filename": "laptop_support.md",
+          "chunk_id": 26,
+          "similarity_score": 0.3109
+        },
+        {
+          "rank": 4,
+          "source_filename": "software_access.md",
+          "chunk_id": 38,
+          "similarity_score": 0.2682
+        },
+        {
+          "rank": 5,
+          "source_filename": "software_access.md",
+          "chunk_id": 37,
+          "similarity_score": 0.2438
+        }
+      ]
+    },
+    {
+      "id": "OOS-020",
+      "query": "What is the official replacement policy for an employee laptop?",
+      "answerability": "in_scope_unanswerable",
+      "expected_response_behavior": "answer_with_limitation",
+      "assessment": "PARTIALLY_ANNOTATED",
+      "evidence_points": [
+        {
+          "point_index": 0,
+          "expected_answer_point": "Employees should contact the IT Service Desk for laptop inspection or repair when hardware damage or failure occurs.",
+          "source_filename": "laptop_support.md",
+          "matched_phrases": [
+            "Contact the IT Service Desk for inspection and repair instructions"
+          ],
+          "missing_phrases": [],
+          "status": "SUPPORTED"
+        }
+      ],
+      "unchecked_point_indexes": [
+        1
+      ],
+      "must_not_claim": [
+        "An employee is automatically eligible for a replacement laptop.",
+        "The company guarantees laptop replacement after a specified period.",
+        "The company has a specific replacement approval process not documented in the knowledge base."
+      ],
+      "limitation_note": "must_not_claim items require separate response-level validation; retrieval phrase matching cannot verify that a generated answer avoids unsupported claims.",
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "laptop_support.md",
+          "chunk_id": 27,
+          "similarity_score": 0.635
+        },
+        {
+          "rank": 2,
+          "source_filename": "laptop_support.md",
+          "chunk_id": 25,
+          "similarity_score": 0.5025
+        },
+        {
+          "rank": 3,
+          "source_filename": "laptop_support.md",
+          "chunk_id": 26,
+          "similarity_score": 0.4416
+        },
+        {
+          "rank": 4,
+          "source_filename": "software_access.md",
+          "chunk_id": 38,
+          "similarity_score": 0.3891
+        },
+        {
+          "rank": 5,
+          "source_filename": "software_access.md",
+          "chunk_id": 39,
+          "similarity_score": 0.3854
+        }
+      ]
+    },
+    {
+      "id": "OOS-021",
+      "query": "What is the network IP address of the office printer?",
+      "answerability": "in_scope_unanswerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "printer_support.md",
+          "chunk_id": 30,
+          "similarity_score": 0.5037
+        },
+        {
+          "rank": 2,
+          "source_filename": "printer_support.md",
+          "chunk_id": 32,
+          "similarity_score": 0.4005
+        },
+        {
+          "rank": 3,
+          "source_filename": "printer_support.md",
+          "chunk_id": 31,
+          "similarity_score": 0.3633
+        },
+        {
+          "rank": 4,
+          "source_filename": "software_access.md",
+          "chunk_id": 37,
+          "similarity_score": 0.1735
+        },
+        {
+          "rank": 5,
+          "source_filename": "laptop_support.md",
+          "chunk_id": 27,
+          "similarity_score": 0.1621
+        }
+      ]
+    },
+    {
+      "id": "OOS-022",
+      "query": "How many pages can an employee print per month?",
+      "answerability": "in_scope_unanswerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "printer_support.md",
+          "chunk_id": 30,
+          "similarity_score": 0.4042
+        },
+        {
+          "rank": 2,
+          "source_filename": "printer_support.md",
+          "chunk_id": 32,
+          "similarity_score": 0.3762
+        },
+        {
+          "rank": 3,
+          "source_filename": "printer_support.md",
+          "chunk_id": 31,
+          "similarity_score": 0.3736
+        },
+        {
+          "rank": 4,
+          "source_filename": "payroll_access.md",
+          "chunk_id": 29,
+          "similarity_score": 0.3199
+        },
+        {
+          "rank": 5,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 33,
+          "similarity_score": 0.1856
+        }
+      ]
+    },
+    {
+      "id": "OOS-023",
+      "query": "What is the annual subscription price of the company's approved software?",
+      "answerability": "in_scope_unanswerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "software_access.md",
+          "chunk_id": 37,
+          "similarity_score": 0.4081
+        },
+        {
+          "rank": 2,
+          "source_filename": "software_access.md",
+          "chunk_id": 39,
+          "similarity_score": 0.36
+        },
+        {
+          "rank": 3,
+          "source_filename": "software_access.md",
+          "chunk_id": 38,
+          "similarity_score": 0.3325
+        },
+        {
+          "rank": 4,
+          "source_filename": "software_access.md",
+          "chunk_id": 40,
+          "similarity_score": 0.3067
+        },
+        {
+          "rank": 5,
+          "source_filename": "laptop_support.md",
+          "chunk_id": 27,
+          "similarity_score": 0.2287
+        }
+      ]
+    },
+    {
+      "id": "OOS-024",
+      "query": "What is the guaranteed response time for a critical security incident?",
+      "answerability": "in_scope_unanswerable",
+      "expected_response_behavior": null,
+      "assessment": "NOT_ASSESSED",
+      "reason": "Evidence checks have not been annotated.",
+      "evidence_points": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 36,
+          "similarity_score": 0.3603
+        },
+        {
+          "rank": 2,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 34,
+          "similarity_score": 0.294
+        },
+        {
+          "rank": 3,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 33,
+          "similarity_score": 0.2921
+        },
+        {
+          "rank": 4,
+          "source_filename": "laptop_support.md",
+          "chunk_id": 27,
+          "similarity_score": 0.2694
+        },
+        {
+          "rank": 5,
+          "source_filename": "security_incident_reporting.md",
+          "chunk_id": 35,
+          "similarity_score": 0.2254
+        }
+      ]
+    }
+  ]
+}

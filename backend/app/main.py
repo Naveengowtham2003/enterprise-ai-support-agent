@@ -2,6 +2,10 @@ import logging
 import time
 import uuid
 
+from contextlib import asynccontextmanager
+
+from backend.app.llm import create_llm_provider
+
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 
@@ -10,6 +14,7 @@ from backend.app.api.exception_handlers import (
     global_exception_handler,
     validation_exception_handler,
 )
+from backend.app.api.v1.llm import router as llm_router
 from backend.app.api.v1.tickets import router as tickets_router
 from backend.app.core.config import settings
 from backend.app.core.exceptions import ApplicationError
@@ -22,13 +27,31 @@ setup_logging()
 
 logger = logging.getLogger(__name__)
 
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Manage application-wide LLM provider resources."""
 
+    provider = create_llm_provider()
+    app.state.llm_provider = provider
+
+    logger.info(
+        "LLM provider initialized | provider=%s",
+        settings.LLM_PROVIDER,
+    )
+
+    try:
+        yield
+
+    finally:
+        await provider.close()
+        logger.info("LLM provider resources closed.")
 
 # Initialize FastAPI application
 app = FastAPI(
     title=settings.APP_NAME,
-    version=settings.APP_VERSION,    
+    version=settings.APP_VERSION,
     debug=False,
+    lifespan=lifespan,
 )
 
 app.add_exception_handler(
@@ -56,6 +79,10 @@ app.include_router(
     prefix="/api/v1",
 )
 
+app.include_router(
+    llm_router,
+    prefix="/api/v1",
+)
 # Log every incoming HTTP request
 
 @app.middleware("http")

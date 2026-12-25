@@ -1,0 +1,185 @@
+[
+  {
+    "id": "PWD-001",
+    "query": "How do I reset my employee password?",
+    "expected_document": "password_reset.md",
+    "required_evidence": ["company identity portal", "Forgot Password"]
+  },
+  {
+    "id": "PWD-002",
+    "query": "I forgot my company login password. How can I recover it?",
+    "expected_document": "password_reset.md",
+    "required_evidence": ["company identity portal", "identity verification"]
+  },
+  {
+    "id": "PWD-003",
+    "query": "I am not receiving the password reset email. What should I do?",
+    "expected_document": "password_reset.md",
+    "required_evidence": [
+      "reset email does not arrive within 10 minutes",
+      "contact the IT Service Desk"
+    ]
+  },
+  {
+    "id": "PWD-004",
+    "query": "Where can I change my company account credentials?",
+    "expected_document": "password_reset.md",
+    "required_evidence": ["company identity portal", "Create a new password"]
+  },
+  {
+    "id": "VPN-001",
+    "query": "How do I troubleshoot my company VPN connection?",
+    "expected_document": "vpn_troubleshooting.md",
+    "required_evidence": [
+      "internet connection is working",
+      "latest approved VPN client"
+    ]
+  },
+  {
+    "id": "VPN-002",
+    "query": "My corporate VPN keeps disconnecting. How can I fix it?",
+    "expected_document": "vpn_troubleshooting.md",
+    "required_evidence": ["Restart the VPN client", "Restart your computer"]
+  },
+  {
+    "id": "VPN-003",
+    "query": "What should I check if the office VPN will not connect?",
+    "expected_document": "vpn_troubleshooting.md",
+    "required_evidence": [
+      "Verify your company login credentials",
+      "error message"
+    ]
+  },
+  {
+    "id": "VPN-004",
+    "query": "My VPN client is not working. What troubleshooting steps are available?",
+    "expected_document": "vpn_troubleshooting.md",
+    "required_evidence": [
+      "latest approved VPN client",
+      "Restart the VPN client"
+    ]
+  },
+  {
+    "id": "PAY-001",
+    "query": "Where can I download my monthly salary slip?",
+    "expected_document": "payroll_access.md",
+    "required_evidence": ["official payroll portal", "Salary Statements"]
+  },
+  {
+    "id": "PAY-002",
+    "query": "How can I access my employee payroll information?",
+    "expected_document": "payroll_access.md",
+    "required_evidence": ["company account", "multi-factor authentication"]
+  },
+  {
+    "id": "PAY-003",
+    "query": "Where can I find my salary statements?",
+    "expected_document": "payroll_access.md",
+    "required_evidence": ["Salary Statements", "required payroll month"]
+  },
+  {
+    "id": "PAY-004",
+    "query": "I cannot access the payroll portal. What should I do?",
+    "expected_document": "payroll_access.md",
+    "required_evidence": [
+      "official payroll portal",
+      "contact the HR or Payroll Support Team"
+    ]
+  },
+  {
+    "id": "OOS-001",
+    "query": "How do I change my cafeteria meal preference?",
+    "expected_document": null,
+    "required_evidence": []
+  },
+  {
+    "id": "OOS-002",
+    "query": "How can I reserve an office parking space?",
+    "expected_document": null,
+    "required_evidence": []
+  },
+  {
+    "id": "OOS-003",
+    "query": "Where can I book my company's business travel?",
+    "expected_document": null,
+    "required_evidence": []
+  },
+  {
+    "id": "OOS-004",
+    "query": "What is the process for applying for annual leave?",
+    "expected_document": null,
+    "required_evidence": []
+  },
+  {
+    "id": "PWD-005",
+    "query": "What is the minimum password length required by company policy?",
+    "expected_document": null,
+    "required_evidence": []
+  },
+  {
+    "id": "PWD-006",
+    "query": "How often must employees change their company password?",
+    "expected_document": null,
+    "required_evidence": []
+  },
+  {
+    "id": "PWD-007",
+    "query": "Can the IT team reset my password on my behalf?",
+    "expected_document": null,
+    "required_evidence": []
+  },
+  {
+    "id": "PWD-008",
+    "query": "What password special characters are mandatory?",
+    "expected_document": null,
+    "required_evidence": []
+  },
+  {
+    "id": "VPN-005",
+    "query": "What is the official VPN server address?",
+    "expected_document": null,
+    "required_evidence": []
+  },
+  {
+    "id": "VPN-006",
+    "query": "Which VPN protocol does the company use?",
+    "expected_document": null,
+    "required_evidence": []
+  },
+  {
+    "id": "VPN-007",
+    "query": "What is the company VPN gateway IP address?",
+    "expected_document": null,
+    "required_evidence": []
+  },
+  {
+    "id": "VPN-008",
+    "query": "Can I connect to the company VPN from another country?",
+    "expected_document": null,
+    "required_evidence": []
+  },
+  {
+    "id": "PAY-005",
+    "query": "On which date does the company credit monthly salaries?",
+    "expected_document": null,
+    "required_evidence": []
+  },
+  {
+    "id": "PAY-006",
+    "query": "How can I download my tax deduction statement?",
+    "expected_document": null,
+    "required_evidence": []
+  },
+  {
+    "id": "PAY-007",
+    "query": "What is the payroll department's contact number?",
+    "expected_document": null,
+    "required_evidence": []
+  },
+  {
+    "id": "PAY-008",
+    "query": "How do I correct an incorrect salary amount?",
+    "expected_document": null,
+    "required_evidence": []
+  }
+]
