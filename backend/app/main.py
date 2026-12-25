@@ -3,6 +3,7 @@ import time
 import uuid
 
 from contextlib import asynccontextmanager
+from backend.app.api.v1.answers import router as answers_router
 
 from backend.app.llm import create_llm_provider
 
@@ -52,6 +53,11 @@ app = FastAPI(
     version=settings.APP_VERSION,
     debug=False,
     lifespan=lifespan,
+)
+
+app.include_router(
+    answers_router,
+    prefix="/api/v1",
 )
 
 app.add_exception_handler(
