@@ -7,12 +7,21 @@ class SupportAgentState(TypedDict, total=False):
     document_id: str | None
     max_distance: float | None
 
-    # Runtime dependencies. This first workflow is in-memory;
-    # these objects must not be persisted in a checkpoint.
+    # Runtime dependencies; do not persist these in checkpoints.
     db: Any
     llm: Any
+    mcp_manager: Any
 
+    # Classification and routing.
     request_category: str
+    next_step: str
+    mcp_tool: str
+    mcp_arguments: dict[str, Any]
+
+    # MCP investigation result.
+    mcp_result: dict[str, Any]
+
+    # Final response.
     answer: str
     sources: list[dict[str, Any]]
     evidence_found: bool

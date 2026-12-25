@@ -5,14 +5,17 @@ from backend.app.agents.nodes import (
     complete_request,
     escalate_request,
     generate_answer_node,
+    investigate_ticket_node,
     route_after_answer,
+    route_after_classification,
 )
 from backend.app.agents.state import SupportAgentState
 
 
 def build_support_agent():
     """
-    Build and compile the enterprise support agent workflow.
+    Build the support workflow with separate RAG
+    and MCP investigation branches.
     """
 
     builder = StateGraph(SupportAgentState)
@@ -25,6 +28,11 @@ def build_support_agent():
     builder.add_node(
         "generate_answer",
         generate_answer_node,
+    )
+
+    builder.add_node(
+        "investigate_ticket",
+        investigate_ticket_node,
     )
 
     builder.add_node(
@@ -42,9 +50,13 @@ def build_support_agent():
         "classify_request",
     )
 
-    builder.add_edge(
+    builder.add_conditional_edges(
         "classify_request",
-        "generate_answer",
+        route_after_classification,
+        {
+            "rag": "generate_answer",
+            "mcp": "investigate_ticket",
+        },
     )
 
     builder.add_conditional_edges(
@@ -54,6 +66,11 @@ def build_support_agent():
             "complete": "complete_request",
             "escalate": "escalate_request",
         },
+    )
+
+    builder.add_edge(
+        "investigate_ticket",
+        END,
     )
 
     builder.add_edge(

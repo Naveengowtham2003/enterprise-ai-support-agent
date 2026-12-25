@@ -7,6 +7,7 @@ from backend.app.agents.workflow import support_agent
 from backend.app.api.dependencies import get_llm_provider
 from backend.app.db.dependencies import get_db
 from backend.app.llm import LLMProvider
+from fastapi import APIRouter, Depends, Request
 
 
 router = APIRouter(
@@ -72,9 +73,12 @@ class AgentResponse(BaseModel):
 )
 async def run_support_agent(
     payload: AgentRequest,
+    request: Request,
     db=Depends(get_db),
     llm: LLMProvider = Depends(get_llm_provider),
 ):
+    mcp_manager = request.app.state.mcp_client_manager
+
     result = await support_agent.ainvoke(
         {
             "question": payload.question.strip(),
@@ -83,6 +87,7 @@ async def run_support_agent(
             "max_distance": payload.max_distance,
             "db": db,
             "llm": llm,
+            "mcp_manager": mcp_manager,
         }
     )
 
