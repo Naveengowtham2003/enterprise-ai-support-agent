@@ -6,6 +6,7 @@ from backend.app.api.v1.agent import router as agent_router
 
 from contextlib import asynccontextmanager
 from backend.app.api.v1.answers import router as answers_router
+from backend.app.mcp.client_manager import MCPClientManager
 
 from backend.app.llm import create_llm_provider
 
@@ -32,23 +33,34 @@ logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Manage application-wide LLM provider resources."""
+    """Manage application-wide resources."""
 
     provider = create_llm_provider()
+    mcp_manager = MCPClientManager()
+
     app.state.llm_provider = provider
+    app.state.mcp_client_manager = mcp_manager
 
     logger.info(
         "LLM provider initialized | provider=%s",
         settings.LLM_PROVIDER,
     )
 
+    logger.info(
+        "MCP client manager initialized."
+    )
+
     try:
         yield
 
     finally:
-        await provider.close()
-        logger.info("LLM provider resources closed.")
+        try:
+            await mcp_manager.close()
+            logger.info("MCP client resources closed.")
 
+        finally:
+            await provider.close()
+            logger.info("LLM provider resources closed.")
 # Initialize FastAPI application
 app = FastAPI(
     title=settings.APP_NAME,
