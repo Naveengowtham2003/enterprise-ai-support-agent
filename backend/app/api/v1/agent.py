@@ -1,13 +1,13 @@
-from typing import Literal
 
-from fastapi import APIRouter, Depends
+from typing import Literal
+from uuid import uuid4
+
+from fastapi import APIRouter, Depends, Request
 from pydantic import BaseModel, Field, field_validator
 
-from backend.app.agents.workflow import support_agent
 from backend.app.api.dependencies import get_llm_provider
 from backend.app.db.dependencies import get_db
 from backend.app.llm import LLMProvider
-from fastapi import APIRouter, Depends, Request
 
 
 router = APIRouter(
@@ -36,6 +36,14 @@ class AgentRequest(BaseModel):
         le=2,
     )
 
+    # Reuse this ID to continue the same workflow thread.
+    # Omit it to start a new thread.
+    thread_id: str = Field(
+        default_factory=lambda: str(uuid4()),
+        min_length=1,
+        max_length=128,
+    )
+
     @field_validator("question")
     @classmethod
     def validate_question(cls, value: str) -> str:
@@ -44,6 +52,15 @@ class AgentRequest(BaseModel):
                 "Question cannot contain only whitespace."
             )
         return value
+
+    @field_validator("thread_id")
+    @classmethod
+    def validate_thread_id(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError(
+                "Thread ID cannot contain only whitespace."
+            )
+        return value.strip()
 
 
 class AgentSource(BaseModel):
@@ -57,6 +74,7 @@ class AgentSource(BaseModel):
 
 
 class AgentResponse(BaseModel):
+    thread_id: str
     request_category: str
     answer: str
     sources: list[AgentSource]
@@ -78,23 +96,32 @@ async def run_support_agent(
     llm: LLMProvider = Depends(get_llm_provider),
 ):
     mcp_manager = request.app.state.mcp_client_manager
+    agent = request.app.state.support_agent
 
-    result = await support_agent.ainvoke(
+    result = await agent.ainvoke(
         {
             "question": payload.question.strip(),
             "top_k": payload.top_k,
             "document_id": payload.document_id,
             "max_distance": payload.max_distance,
+        },
+        config={
+            "configurable": {
+                "thread_id": payload.thread_id,
+            },
+        },
+        context={
             "db": db,
             "llm": llm,
             "mcp_manager": mcp_manager,
-        }
+        },
     )
 
     return AgentResponse(
+        thread_id=payload.thread_id,
         request_category=result["request_category"],
         answer=result["answer"],
-        sources=result["sources"],
+        sources=result.get("sources", []),
         evidence_found=result["evidence_found"],
         status=result["status"],
         escalation_reason=result.get("escalation_reason"),

@@ -44,6 +44,8 @@ class Settings(BaseSettings):
         gt=0,
         le=1440,
     )
+    # MCP Configuration
+    MCP_SERVER_URL: str = "http://127.0.0.1:8001/mcp"
 
     model_config = SettingsConfigDict(
         env_file=".env",

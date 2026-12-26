@@ -1,13 +1,18 @@
 import re
 from typing import Any
 
-from backend.app.agents.state import SupportAgentState
 from backend.app.mcp.client_manager import (
     MCPConnectionError,
     MCPToolExecutionError,
 )
 from backend.app.rag.generation.answer_service import (
     generate_grounded_answer,
+)
+from langgraph.runtime import Runtime
+
+from backend.app.agents.state import (
+    SupportAgentContext,
+    SupportAgentState,
 )
 
 
@@ -154,15 +159,17 @@ def route_after_classification(
     return "rag"
 
 
+
 async def generate_answer_node(
     state: SupportAgentState,
+    runtime: Runtime[SupportAgentContext],
 ) -> dict[str, Any]:
-    """Generate a grounded answer using the existing RAG service."""
+    """Generate a grounded answer using runtime dependencies."""
 
     result = await generate_grounded_answer(
-        db=state["db"],
+        db=runtime.context["db"],
         question=state["question"],
-        llm=state["llm"],
+        llm=runtime.context["llm"],
         top_k=state.get("top_k", 5),
         document_id=state.get("document_id"),
         max_distance=state.get("max_distance"),
@@ -175,6 +182,7 @@ async def generate_answer_node(
         "provider": result["provider"],
         "model": result["model"],
     }
+
 
 
 def format_ticket_result(
@@ -224,14 +232,16 @@ def format_ticket_result(
     raise ValueError("Unsupported ticket tool.")
 
 
+
 async def investigate_ticket_node(
     state: SupportAgentState,
+    runtime: Runtime[SupportAgentContext],
 ) -> dict[str, Any]:
     """Execute an approved read-only MCP ticket operation."""
 
     tool_name = state["mcp_tool"]
     arguments = state["mcp_arguments"]
-    manager = state["mcp_manager"]
+    manager = runtime.context["mcp_manager"]
 
     try:
         result = await manager.call_tool(

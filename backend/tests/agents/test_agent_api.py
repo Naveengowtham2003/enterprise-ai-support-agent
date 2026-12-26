@@ -5,7 +5,6 @@ import pytest
 from fastapi.testclient import TestClient
 
 from backend.app import main
-from backend.app.api.v1 import agent as agent_api
 from backend.app.core.exceptions import LLMProviderUnavailableError
 
 
@@ -58,29 +57,53 @@ def create_agent_result(
 def configure_test_agent(monkeypatch, result=None, error=None):
     provider = create_mock_provider()
 
+    graph = SimpleNamespace(
+        ainvoke=AsyncMock(return_value=result)
+    )
+
+    if error is not None:
+        graph.ainvoke.side_effect = error
+
+    # Mock LLM provider initialization.
     monkeypatch.setattr(
         main,
         "create_llm_provider",
         lambda: provider,
     )
 
-    graph = SimpleNamespace(
-        ainvoke=AsyncMock(
-            return_value=result
-        )
-    )
-
-    if error is not None:
-        graph.ainvoke.side_effect = error
+    # Mock MCP manager initialization.
+    mcp_manager = MagicMock()
+    mcp_manager.close = AsyncMock()
 
     monkeypatch.setattr(
-        agent_api,
-        "support_agent",
-        graph,
+        main,
+        "MCPClientManager",
+        lambda: mcp_manager,
+    )
+
+    # Mock PostgreSQL checkpoint resources.
+    checkpoint_pool = MagicMock()
+    checkpoint_pool.close = AsyncMock()
+
+    checkpointer = MagicMock()
+
+    async def fake_create_checkpoint_resources():
+        return checkpoint_pool, checkpointer
+
+    monkeypatch.setattr(
+        main,
+        "create_checkpoint_resources",
+        fake_create_checkpoint_resources,
+    )
+
+    # Mock graph compilation.
+    monkeypatch.setattr(
+        main,
+        "build_support_agent",
+        lambda checkpointer: graph,
     )
 
     return provider, graph
-
 
 def test_agent_api_returns_successful_answer(monkeypatch):
     result = create_agent_result()

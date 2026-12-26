@@ -25,42 +25,77 @@ from backend.app.core.exceptions import ApplicationError
 from backend.app.core.logging import setup_logging
 from backend.app.core.request_context import request_id_var
 from backend.app.api.v1.auth import router as auth_router
-
+from backend.app.db.checkpointer import create_checkpoint_resources
+from backend.app.agents.workflow import build_support_agent
 # Initialize application logging
 setup_logging()
 
 logger = logging.getLogger(__name__)
 
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Manage application-wide resources."""
 
-    provider = create_llm_provider()
-    mcp_manager = MCPClientManager()
-
-    app.state.llm_provider = provider
-    app.state.mcp_client_manager = mcp_manager
-
-    logger.info(
-        "LLM provider initialized | provider=%s",
-        settings.LLM_PROVIDER,
-    )
-
-    logger.info(
-        "MCP client manager initialized."
-    )
+    provider = None
+    mcp_manager = None
+    checkpoint_pool = None
 
     try:
+        provider = create_llm_provider()
+        mcp_manager = MCPClientManager()
+
+        app.state.llm_provider = provider
+        app.state.mcp_client_manager = mcp_manager
+
+        logger.info(
+            "LLM provider initialized | provider=%s",
+            settings.LLM_PROVIDER,
+        )
+
+        logger.info("MCP client manager initialized.")
+
+        checkpoint_pool, checkpointer = (
+            await create_checkpoint_resources()
+        )
+
+        app.state.checkpoint_pool = checkpoint_pool
+        app.state.checkpointer = checkpointer
+
+        logger.info(
+            "PostgreSQL LangGraph checkpointer initialized."
+        )
+
+        app.state.support_agent = build_support_agent(
+            checkpointer=checkpointer,
+        )
+
+        logger.info("Checkpoint-enabled support agent initialized.")
+
         yield
 
     finally:
+        # Close resources in reverse order of initialization.
         try:
-            await mcp_manager.close()
-            logger.info("MCP client resources closed.")
-
+            if checkpoint_pool is not None:
+                await checkpoint_pool.close()
+                logger.info(
+                    "PostgreSQL checkpoint pool closed."
+                )
         finally:
-            await provider.close()
-            logger.info("LLM provider resources closed.")
+            try:
+                if mcp_manager is not None:
+                    await mcp_manager.close()
+                    logger.info(
+                        "MCP client resources closed."
+                    )
+            finally:
+                if provider is not None:
+                    await provider.close()
+                    logger.info(
+                        "LLM provider resources closed."
+                    )
+
 # Initialize FastAPI application
 app = FastAPI(
     title=settings.APP_NAME,

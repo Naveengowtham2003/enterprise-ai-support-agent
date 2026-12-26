@@ -1,16 +1,19 @@
+
 from typing import Any, TypedDict
 
 
 class SupportAgentState(TypedDict, total=False):
+    """
+    Serializable workflow state.
+
+    Only values that are safe to persist in PostgreSQL checkpoints
+    belong here. Do not add database sessions or service clients.
+    """
+
     question: str
     top_k: int
     document_id: str | None
     max_distance: float | None
-
-    # Runtime dependencies; do not persist these in checkpoints.
-    db: Any
-    llm: Any
-    mcp_manager: Any
 
     # Classification and routing.
     request_category: str
@@ -31,3 +34,15 @@ class SupportAgentState(TypedDict, total=False):
 
     provider: str | None
     model: str | None
+
+
+class SupportAgentContext(TypedDict):
+    """
+    Runtime-only dependencies.
+
+    These are supplied for each invocation and are not checkpointed.
+    """
+
+    db: Any
+    llm: Any
+    mcp_manager: Any

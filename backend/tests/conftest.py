@@ -12,7 +12,13 @@ from backend.app.db.dependencies import get_db
 from backend.app.models.ticket import Ticket  # noqa: F401
 from backend.app.models.user import User  # noqa: F401
 
+import asyncio
+import sys
 
+if sys.platform == "win32":
+    asyncio.set_event_loop_policy(
+        asyncio.WindowsSelectorEventLoopPolicy()
+    )
 @pytest.fixture
 def test_engine():
     engine = create_engine(

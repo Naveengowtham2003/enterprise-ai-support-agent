@@ -34,9 +34,12 @@ async def test_agent_routes_to_answer_when_evidence_exists(
         {
             "question": "How do I troubleshoot my VPN?",
             "top_k": 5,
+        },
+        context={
             "db": object(),
             "llm": object(),
-        }
+            "mcp_manager": None,
+        },
     )
 
     assert result["request_category"] == "network"
@@ -74,9 +77,12 @@ async def test_agent_routes_to_escalation_without_evidence(
         {
             "question": "How do I configure an undocumented system?",
             "top_k": 5,
+        },
+        context={
             "db": object(),
             "llm": object(),
-        }
+            "mcp_manager": None,
+        },
     )
 
     assert result["status"] == "escalated"
@@ -164,8 +170,12 @@ async def test_agent_routes_ticket_request_to_mcp():
     result = await agent.ainvoke(
         {
             "question": "Show me ticket INC-1001",
+        },
+        context={
+            "db": None,
+            "llm": None,
             "mcp_manager": FakeMCPManager(),
-        }
+        },
     )
 
     assert result["next_step"] == "mcp"
@@ -190,8 +200,12 @@ async def test_agent_escalates_when_ticket_is_not_found():
     result = await agent.ainvoke(
         {
             "question": "Show me ticket INC-9999",
+        },
+        context={
+            "db": None,
+            "llm": None,
             "mcp_manager": FakeMCPManager(),
-        }
+        },
     )
 
     assert result["status"] == "escalated"
@@ -213,8 +227,12 @@ async def test_agent_escalates_when_mcp_service_fails():
     result = await agent.ainvoke(
         {
             "question": "Show me ticket INC-1001",
+        },
+        context={
+            "db": None,
+            "llm": None,
             "mcp_manager": FakeMCPManager(),
-        }
+        },
     )
 
     assert result["status"] == "escalated"

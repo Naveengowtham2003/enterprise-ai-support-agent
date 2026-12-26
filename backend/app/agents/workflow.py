@@ -1,3 +1,7 @@
+
+from typing import Any
+
+from langgraph.checkpoint.base import BaseCheckpointSaver
 from langgraph.graph import END, START, StateGraph
 
 from backend.app.agents.nodes import (
@@ -9,16 +13,26 @@ from backend.app.agents.nodes import (
     route_after_answer,
     route_after_classification,
 )
-from backend.app.agents.state import SupportAgentState
+from backend.app.agents.state import (
+    SupportAgentContext,
+    SupportAgentState,
+)
 
 
-def build_support_agent():
+def build_support_agent(
+    checkpointer: BaseCheckpointSaver | None = None,
+):
     """
-    Build the support workflow with separate RAG
-    and MCP investigation branches.
+    Build the support workflow.
+
+    Runtime dependencies are provided through context.
+    Only serializable workflow state is checkpointed.
     """
 
-    builder = StateGraph(SupportAgentState)
+    builder = StateGraph(
+        SupportAgentState,
+        context_schema=SupportAgentContext,
+    )
 
     builder.add_node(
         "classify_request",
@@ -83,7 +97,12 @@ def build_support_agent():
         END,
     )
 
-    return builder.compile()
+    return builder.compile(
+        checkpointer=checkpointer,
+    )
 
 
+# Uncheckpointed graph retained for isolated workflow tests.
+# The running FastAPI application will build its own graph
+# with the PostgreSQL checkpointer.
 support_agent = build_support_agent()

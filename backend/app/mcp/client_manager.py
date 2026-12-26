@@ -1,11 +1,9 @@
-import sys
-from pathlib import Path
+
 from typing import Any
 
-from mcp import Client, StdioServerParameters
+from mcp import Client
 
-
-PROJECT_ROOT = Path(__file__).resolve().parents[3]
+from backend.app.core.config import settings
 
 
 class MCPConnectionError(RuntimeError):
@@ -18,11 +16,10 @@ class MCPToolExecutionError(RuntimeError):
 
 class MCPClientManager:
     """
-    Manages short-lived MCP client connections.
+    Communicates with the standalone ticket MCP server over HTTP.
 
     Each operation owns its client context from entry to exit.
-    This ensures AnyIO resources are closed in the same task
-    that created them.
+    This avoids retaining AnyIO resources across different tasks.
     """
 
     ALLOWED_TOOLS = frozenset(
@@ -33,18 +30,16 @@ class MCPClientManager:
         }
     )
 
-    def _server_parameters(self) -> StdioServerParameters:
-        return StdioServerParameters(
-            command=sys.executable,
-            args=["-m", "backend.app.mcp.run_server"],
-            cwd=PROJECT_ROOT,
+    def __init__(self, server_url: str | None = None):
+        self.server_url = (
+            server_url or settings.MCP_SERVER_URL
         )
 
     async def list_tools(self) -> list[str]:
-        """Discover and return the permitted tools exposed by the server."""
+        """Discover permitted tools exposed by the MCP server."""
 
         try:
-            async with Client(self._server_parameters()) as client:
+            async with Client(self.server_url) as client:
                 result = await client.list_tools()
 
                 discovered_tools = {
@@ -64,9 +59,10 @@ class MCPClientManager:
 
         except MCPConnectionError:
             raise
+
         except Exception as exc:
             raise MCPConnectionError(
-                "Unable to initialize the ticket MCP server."
+                "Unable to connect to the ticket MCP server."
             ) from exc
 
     async def call_tool(
@@ -74,7 +70,7 @@ class MCPClientManager:
         tool_name: str,
         arguments: dict[str, Any],
     ) -> dict[str, Any]:
-        """Execute an allowlisted tool using a task-local MCP connection."""
+        """Execute an allowlisted MCP tool over HTTP."""
 
         if tool_name not in self.ALLOWED_TOOLS:
             raise MCPToolExecutionError(
@@ -87,9 +83,8 @@ class MCPClientManager:
             )
 
         try:
-            async with Client(self._server_parameters()) as client:
-                # Verify that the requested tool is actually exposed
-                # by this MCP server before attempting execution.
+            async with Client(self.server_url) as client:
+
                 tool_result = await client.list_tools()
 
                 discovered_tools = {
@@ -98,7 +93,8 @@ class MCPClientManager:
 
                 if tool_name not in discovered_tools:
                     raise MCPToolExecutionError(
-                        f"Tool '{tool_name}' is not available on the MCP server."
+                        f"Tool '{tool_name}' is not available "
+                        "on the MCP server."
                     )
 
                 result = await client.call_tool(
@@ -115,13 +111,15 @@ class MCPClientManager:
 
                 if not isinstance(structured_content, dict):
                     raise MCPToolExecutionError(
-                        f"MCP tool '{tool_name}' returned an invalid response."
+                        f"MCP tool '{tool_name}' returned "
+                        "an invalid response."
                     )
 
                 return structured_content
 
         except (MCPConnectionError, MCPToolExecutionError):
             raise
+
         except Exception as exc:
             raise MCPToolExecutionError(
                 f"Unable to execute MCP tool '{tool_name}'."
@@ -129,9 +127,8 @@ class MCPClientManager:
 
     async def close(self) -> None:
         """
-        Compatibility hook for FastAPI lifespan cleanup.
+        No persistent client resources are retained.
 
-        No persistent client resources are retained by this manager.
-        Every operation closes its own client before returning.
+        Every operation closes its own HTTP client context.
         """
         return None
